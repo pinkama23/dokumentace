@@ -28,11 +28,11 @@ Vítr & Měřit rychlost a~směr větru & Anemometr WH-SP-WS01 a~směrovka WH-SP
 \hline
 Uchycení čidel & Pevné uchycení snímačů větru, vhodné umístění srážkoměru & Stožár a~držáky ze sady~\cite{sadacidel}. & Zkontroluji, že čidla nemají vůli, a~vodováhou polohu srážkoměru. \\
 \hline
-Úhrn srážek & Rozlišení nejvýše 0,5\,mm, chyba nejvýše větší z~0,5\,mm a~10\,\% referenčního úhrnu, zachytávání a~odvod vody & Kyvný srážkoměr MS-WH-SP-RG ze sady~\cite{sadacidel}, 0,2794\,mm na překlopení~\cite{srazkomerrg}, voda se po něm sama vyprázdní. Nálevka se rozšíří nástavcem (rovnice~\ref{eq:vyska}). & Nalévám známé objemy vody a~porovnávám s~referenčním úhrnem, podle výsledku upravím kalibraci. \\
+Úhrn srážek & Rozlišení nejvýše 0,5\,mm, chyba nejvýše větší z~0,5\,mm a~10\,\% referenčního úhrnu, zachytávání a~odvod vody & Kyvný srážkoměr MS-WH-SP-RG ze sady~\cite{sadacidel}, 0,2794\,mm na překlopení~\cite{srazkomerrg}, voda se po něm sama vyprázdní. Nálevka se rozšíří 3D tištěným rozšířením (rovnice~\ref{eq:vyska}). & Nalévám známé objemy vody a~porovnávám s~referenčním úhrnem, podle výsledku upravím kalibraci. \\
 \hline
 Radiační štít & Odvětraný radiační štít & Štít ze sady z~bílých desek, 70\,$\times$\,145\,mm~\cite{sadacidel}. & Porovnám teplotu ve štítu s~teploměrem ve stínu. \\
 \hline
-Krytí elektroniky & Venkovní kryt aspoň IP54 & Krabice z~ABS s~krytím IP65, 100\,$\times$\,100\,$\times$\,75\,mm~\cite{krabice}, kabely vedou těsnicími průchodkami. & Postřik vodou ze všech stran, kontrola suchého vnitřku. \\
+Krytí elektroniky & Venkovní kryt aspoň IP54 & Plastová krabice s~krytím IP65, 241\,$\times$\,180\,$\times$\,95\,mm, s~držákem a~hadicovou sponou na stožár~\cite{krabice}, kabely vedou těsnicími vývodkami. & Postřik vodou ze všech stran, kontrola suchého vnitřku. \\
 \hline
 Komunikace mezi moduly & Dosah aspoň 20\,m & ESP-NOW, bezdrátový protokol firmy Espressif~\cite{espnow}. & Pošlu zprávy na vzdálenost 20\,m a~spočítám ztráty. \\
 \hline
@@ -49,18 +49,18 @@ Historie a~zavlažování & Patnáctiminutové souhrny, historie nejméně 7~dn�
 
 Venkovní modul tvoří stožár, na jehož vrcholu jsou čidla větru, pod nimi srážkoměr a~níže radiační štít s~čidly teploty, vlhkosti a~osvětlení. Pod štítem je na stožáru krabice s~elektronikou. Většinu mechanických částí tvoří sada čidel LaskaKit pro stanice WH1080 a~WH1090~\cite{sadacidel} s~anemometrem, směrovkou, stožárem, držáky, srážkoměrem a~štítem, takže uchycení čidel nemusím sám navrhovat.
 
-Srážkoměr bude kyvný, typ MS-WH-SP-RG ze sady~\cite{sadacidel}. Jedno překlopení odpovídá 0,2794\,mm srážek~\cite{srazkomerrg}, což splňuje požadavek na rozlišení nejvýše 0,5\,mm, a~voda se po něm sama vyprázdní. Nálevku přesto rozšířím 3D tištěným nástavcem, protože větší záchytná plocha zmenší výšku srážek na jedno překlopení. Objem vody na jedno překlopení zůstává stejný, a~proto novou výšku srážek spočítám podle rovnice~(\ref{eq:vyska})
+Srážkoměr bude kyvný, typ MS-WH-SP-RG ze sady~\cite{sadacidel}. Jedno překlopení odpovídá 0,2794\,mm srážek~\cite{srazkomerrg}, což splňuje požadavek na rozlišení nejvýše 0,5\,mm, a~voda se po něm sama vyprázdní. Nálevku přesto rozšířím 3D tištěným rozšířením, protože větší záchytná plocha zmenší výšku srážek na jedno překlopení. Objem vody na jedno překlopení zůstává stejný, a~proto novou výšku srážek spočítám podle rovnice~(\ref{eq:vyska})
 
 \begin{equation}
-h_1 = h_0 \cdot \frac{A_0}{A_1} = h_0 \cdot \left(\frac{D_0}{D_1}\right)^2,
+h_1 = h_0 \cdot \frac{A_0}{A_1},
 \label{eq:vyska}
 \end{equation}
 
-\noindent kde $h_0 = 0{,}2794$\,mm je výška srážek na jedno překlopení u~původní nálevky~\cite{srazkomerrg}, $A_0$ a~$D_0$ jsou plocha a~průměr původní nálevky a~$A_1$ a~$D_1$ rozšířené nálevky. Výsledek ověřím kalibrací s~odměřeným objemem vody.
+\noindent kde $h_0 = 0{,}2794$\,mm je výška srážek na jedno překlopení u~původní nálevky~\cite{srazkomerrg} a~$A_0$ a~$A_1$ jsou plochy původní a~rozšířené nálevky. Původní nálevka má plochu asi 50\,cm$^2$ a~rozšíření navrhuji s~plochou 100\,cm$^2$, takže podle rovnice vychází $h_1 \approx 0{,}14$\,mm. Výsledek ověřím kalibrací s~odměřeným objemem vody.
 
-Čidla teploty, vlhkosti a~osvětlení budou v~odvětraném radiačním štítu o~rozměrech 70~$\times$ 145\,mm ze sady~\cite{sadacidel}. Podle příručky MANCLIM chrání štít teploměr před přímým sluncem, srážkami a~teplem vyzařovaným zemí a~teploměr se umísťuje 1,25~až 2\,m nad zem~\cite{manclim}, proto štít umístím do výšky asi 2\,m. Uvnitř bude svisle sonda BME280 o~průměru 16\,mm a~délce 121\,mm s~kabelem 1\,m~\cite{bmesonda} a~v~horní části pod otvorem ve střeše čidlo VEML7700~\cite{veml7700}, které před deštěm ochrání průsvitný kryt z~PETG.
+Čidla teploty a~vlhkosti budou v~odvětraném radiačním štítu o~rozměrech 70~$\times$ 145\,mm ze sady~\cite{sadacidel}. Podle příručky MANCLIM chrání štít teploměr před přímým sluncem, srážkami a~teplem vyzařovaným zemí a~teploměr se umísťuje 1,25~až 2\,m nad zem~\cite{manclim}, proto štít umístím do výšky asi 2\,m. Uvnitř bude svisle sonda BME280 o~průměru 16\,mm a~délce 121\,mm s~kabelem 1\,m~\cite{bmesonda} a~nad štítem na držáku čidlo osvětlení VEML7700~\cite{veml7700}, které před deštěm ochrání průhledný kryt.
 
-Elektroniku ochrání instalační krabice z~ABS o~rozměrech 100~$\times$ 100~$\times$ 75\,mm s~krytím IP65~\cite{krabice}, která s~rezervou splňuje požadavek IP54. Hotovou krabici jsem zvolil proto, že krytí u~ní zaručuje výrobce. Bude na stinné straně stožáru, aby se elektronika nepřehřívala, a~nejvýše 1\,m od štítu, aby kabel sondy dosáhl až do krabice. Díly mimo sadu (nástavec nálevky, kryt čidla osvětlení a~držák krabice) vytisknu z~PETG, který je podle výrobce odolný proti vodě a~vlhkosti~\cite{prusapetg}. Vnitřní modul tvoří displej ESPD-3.5$''$~\cite{espd} v~krytu z~PLA, ve kterém je čidlo BME280~\cite{bmemodul} v~oddělené větrané komůrce, aby ho neohřívala elektronika.
+Elektroniku ochrání venkovní plastová krabice o~rozměrech 241~$\times$ 180~$\times$ 95\,mm s~krytím IP65~\cite{krabice}, která s~rezervou splňuje požadavek IP54. Hotovou krabici jsem zvolil proto, že krytí u~ní zaručuje výrobce a~dodává se s~držákem na stožár. Bude na stinné straně stožáru, aby se elektronika nepřehřívala, a~nejvýše 1\,m od štítu, aby kabel sondy dosáhl až do krabice. Díly mimo sadu (rozšíření nálevky a~držák radiačního štítu) vytisknu z~PETG, který je podle výrobce odolný proti vodě a~vlhkosti~\cite{prusapetg}. Vnitřní modul tvoří displej ESPD-3.5$''$~\cite{espd} v~krytu z~PLA, ve kterém je čidlo BME280~\cite{bmemodul} v~oddělené větrané komůrce, aby ho neohřívala elektronika.
 
 \section{Elektrická část}
 

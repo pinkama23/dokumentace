@@ -1,0 +1,104 @@
+\chapter{Konstrukční část}
+
+Konstrukci meteostanice jsem rozdělil na dva samostatné celky, vnitřní a~venkovní modul. Oba moduly jsem navrhl jako 3D model, aby bylo předem vidět, jak do sebe jednotlivé díly zapadají a~kde budou umístěné součástky. Vlastní díly jsou navržené pro 3D tisk, protože ve škole mám k~tiskárně přístup a~díly můžu podle potřeby upravit a~vytisknout znovu. Koupené díly, tedy čidla větru, radiační štít, srážkoměr, kryt světelného čidla a~krabici na elektroniku, jsem do modelu zakreslil zjednodušeně, aby byla vidět jejich poloha a~návaznost na tištěné díly.
+
+\section{Vnitřní modul}
+
+\subsection{Tvar a rozměry}
+
+Vnitřní modul je stolní krabička se šikmým čelním panelem, ve kterém je dotykový displej (obrázek~\ref{fig:vnitrni}). Panel je skloněný o~$60^\circ$ od vodorovné roviny. Při tomto sklonu je displej dobře čitelný ve stoje i~v~sedě a~dá se pohodlně ovládat dotykem, aniž by se krabička při stisku posouvala nebo převracela. Aby byla krabička při klikání na displej ještě stabilnější, přidám dovnitř závaží. Vnější rozměry krabičky jsou 116\,$\times$\,76\,$\times$\,96\,mm (šířka\,$\times$\,hloubka\,$\times$\,výška). Rozměry vycházejí z~desky s~displejem, která má podle výrobce rozměry přibližně 99\,$\times$\,55\,$\times$\,11\,mm~\cite{espd}, a~z~místa potřebného pro čidla a~kabely.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth,height=0.36\textheight,keepaspectratio]{model_vnitrni_modul}
+\caption{3D model vnitřního modulu}
+\label{fig:vnitrni}
+\end{figure}
+
+\subsection{Tělo krabičky a displej}
+
+Krabička se skládá ze dvou tištěných dílů, těla a~dna. Tělo má stěny o~tloušťce 2,4\,mm a~zaoblené hrany. Na vnitřní straně panelu jsou čtyři distanční sloupky, na které se deska přišroubuje tak, aby displej doléhal zevnitř na okno v~panelu. Okno má zkosenou hranu, takže rám kolem displeje nevrhá stín a~prst se při ovládání okrajů obrazovky nezarazí. Na vodorovné horní straně krabičky je okénko o~rozměrech 10\,$\times$\,6\,mm a~za ním kapsa pro modul světelného čidla, podle kterého se bude řídit jas displeje. Zvenku je okénko zahloubené, aby do něj šla vlepit průhledná vložka, která čidlo chrání před prachem.
+
+\subsection{Dno a napájecí kabel}
+
+Dno se zasouvá do drážek v~těle jako posuvný kryt. Na jeho konci je ohebná západka, která při zasunutí zacvakne, takže se krabička zavře bez nářadí. Po stisku západky se dno lehkým zatlačením vysune ven. Díky tomu se dá krabička otevřít mnohokrát, aniž by se něco poškodilo. Na spodní straně dna jsou vybrání pro samolepicí gumové nožičky, aby krabička na stole neklouzala. Napájecí kabel prochází otvorem v~zadní stěně a~uvnitř je zajištěný stahovací páskou k~úchytu na dně, takže při zatažení za kabel se nevytrhne konektor z~desky.
+
+\subsection{Umístění čidla teploty, vlhkosti a tlaku}
+
+Důležitou částí návrhu je umístění čidla teploty, vlhkosti a~tlaku. Displej a~elektronika se při provozu zahřívají a~teplo by zkreslovalo měření teploty. Čidlo je proto v~samostatné komoře v~zadní spodní části krabičky, která je od zbytku prostoru oddělená tenkou přepážkou (obrázek~\ref{fig:vnitrni-rez}). Komora je součástí dna a~modul čidla o~rozměrech 24\,$\times$\,19\,mm~\cite{bmemodul} je zasunutý hranou do drážky v~držáku, takže se po vysunutí dna dá k~čidlu snadno dostat. Do komory proudí vzduch zespodu přes otvory ve dně a~odchází větracími otvory v~zadní stěně. Pro elektroniku jsou samostatné otvory ve dně a~v~horní části zadní stěny. Teplý vzduch z~elektroniky tak stoupá nahoru a~odchází ven dřív, než by se dostal k~čidlu.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth,height=0.36\textheight,keepaspectratio]{model_vnitrni_rez}
+\caption{Řez vnitřním modulem – vlevo deska s~displejem, vpravo dole oddělená komora čidla}
+\label{fig:vnitrni-rez}
+\end{figure}
+
+\subsection{Materiál a tisk}
+
+Oba díly budou vytištěné z~materiálu PLA, který se dobře tiskne a~uvnitř místnosti plně vyhovuje. Tělo se tiskne otevřeným dnem dolů, takže stěny rostou svisle a~panel je skloněný jen o~$30^\circ$ od svislé osy, což tiskárna zvládne bez podpěr. Horní hranu okna displeje tiskárna překlene mostem. Dno se tiskne naplocho a~přepážky komory na něm rostou svisle nahoru. Uvnitř krabičky je pouze bezpečné nízké napětí z~adaptéru, takže z~hlediska bezpečnosti stačí, aby krabička kryla elektroniku před dotykem a~prachem.
+
+\section{Venkovní modul}
+
+Venkovní modul je sestavený na svislém stožáru (obrázek~\ref{fig:venkovni}). Uspořádání vychází z~toho, jak sadu čidel sestavuje prodejce. Na vrcholu stožáru je příčník, na jehož jednom konci je směrovka a~na druhém anemometr, aby jim proudění vzduchu nic nestínilo. Pod ním je na rameni ze sady srážkoměr. Na opačné straně stožáru a~o~kus níže je radiační štít se sondou teploty a~vlhkosti a~nad ním světelné čidlo. Nejníže je krabice s~elektronikou. Vlastní tištěné díly jsou jen dva: rozšíření nálevky srážkoměru a~držák radiačního štítu.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth,height=0.5\textheight,keepaspectratio]{model_venkovni_modul}
+\caption{3D model sestavy venkovního modulu (oranžově a~modře jsou vlastní tištěné díly)}
+\label{fig:venkovni}
+\end{figure}
+
+\subsection{Srážkoměr a rozšíření nálevky}
+
+Srážkoměr má podle výkresu výrobce rozměry 150\,$\times$\,60\,$\times$\,94\,mm a~obdélníkovou nálevku o~ploše zhruba 50\,cm$^2$. Na něj jsem navrhl tištěné rozšíření, které záchytnou plochu zdvojnásobí (obrázek~\ref{fig:rozsireni}). Okraj rozšíření je obdélníkový, stejně jako nálevka srážkoměru, a~má vnitřní rozměry 150\,$\times$\,66,8\,mm. Jeho plochu jsem spočítal jako:
+\begin{equation}
+S = a \cdot b = 150 \cdot 66{,}8 \approx 10\,000\,\mathrm{mm^2} = 100\,\mathrm{cm^2},
+\label{eq:plocha}
+\end{equation}
+kde $a$ a~$b$ jsou vnitřní rozměry okraje. Při větší ploše se miska překlápí už při menším množství srážek, takže se zlepší rozlišení měření. Protože se plocha změnila, srážkoměr po sestavení překalibruji odměřeným množstvím vody a~nový přepočet z~počtu překlápění na milimetry srážek použiji v~programu.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth,height=0.36\textheight,keepaspectratio]{model_srazkomer_rozsireni}
+\caption{Srážkoměr s~rozšířením nálevky (rozložený pohled)}
+\label{fig:rozsireni}
+\end{figure}
+
+Rozšíření se skládá z~objímky, nálevky a~vysokých okrajů. Objímka se nasune na horní část srážkoměru a~zajištěná dvěma šrouby. Nálevka se od otvoru původní nálevky rozšiřuje do většího obdélníku. Nad ní jsou svislé okraje vysoké 45\,mm, které zachytí kapky odstřikující od dna nálevky, takže voda nevystříkne ven a~měření nezkreslí. Spodní otvor rozšíření je o~něco menší než nálevka srážkoměru, takže veškerá voda steče dovnitř. Spoj s~horní hranou srážkoměru utěsním silikonem. Srážkoměr se k~rameni ze sady přišroubuje za dva úchyty s~otvory o~průměru 5\,mm. Před nasazením rozšíření ho vyrovnám podle vodováhy, kterou má výrobce zabudovanou nahoře, protože překlápěcí miska měří správně jen ve vodorovné poloze.
+
+\subsection{Držák radiačního štítu se světelným čidlem}
+
+Radiační štít ze sady má rozměry 70\,$\times$\,145\,mm~\cite{sadacidel} a~dodává se bez držáku. Proto jsem navrhl tištěný držák (obrázek~\ref{fig:drzak}). Na stožár se připevní blokem s~drážkou ve tvaru V a~hadicovou sponou. Z~bloku vede rameno dlouhé 200\,mm, na jehož konci štít visí na závitové tyči. Díky délce ramene je štít dost daleko od stožáru, který se na slunci ohřívá. Uvnitř štítu je sonda BME280 o~rozměrech $\varnothing$16\,$\times$\,121\,mm~\cite{bmesonda}, která se do štítu vejde.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth,height=0.36\textheight,keepaspectratio]{model_drzak_stitu}
+\caption{Držák radiačního štítu se světelným čidlem}
+\label{fig:drzak}
+\end{figure}
+
+Nad štítem je na držáku pouzdro pro světelné čidlo VEML7700~\cite{veml7700}. Čidlo je tak nejvýš na celé této části a~nic ho nestíní. Shora je zakryté průhledným krytem, který ho chrání před deštěm a~propouští světlo. Kryt netisknu, ale koupím ho hotový. Kabel od čidla vede drážkou na horní straně ramene ke stožáru a~dál ke krabici s~elektronikou.
+
+\subsection{Krabice s elektronikou}
+
+Elektronika venkovního modulu je v~koupené venkovní krabici s~krytím IP65 o~rozměrech 241\,$\times$\,180\,$\times$\,95\,mm~\cite{krabice}, takže splňuje požadavek zadání na krytí alespoň IP54. Krabici jsem vybral proto, že se dodává i~s~kovovým držákem a~hadicovou sponou pro montáž na stožár, takže pro ni nemusím nic tisknout (obrázek~\ref{fig:krabice}). Uvnitř je dost místa pro desku, měnič napětí i~svorky.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth,height=0.36\textheight,keepaspectratio]{model_krabice_stozar}
+\caption{Krabice s~elektronikou na stožáru}
+\label{fig:krabice}
+\end{figure}
+
+Všechny kabely vstupují do krabice zespodu přes kabelové vývodky. Voda stékající po kabelu tak odkape dřív, než se dostane k~vývodce, a~nemá šanci zatéct dovnitř. Krabice je na stožáru nejníže, takže kabely od čidel vedou směrem dolů. V~krabici je i~měnič napětí pro napájecí kabel, který vede z~vnitřku budovy od adaptéru. Celý venkovní modul je tak napájený bezpečným nízkým napětím.
+
+\subsection{Ukotvení stožáru}
+
+Stožár stojí v~zemním hrotu, který se zatluče do země. Aby ho vítr nevyvracel, je navíc ukotvený třemi lanky podobně jako stan. Lanka jsou upevněná ke koupené kotevní objímce na stožáru, vedou od ní ve třech směrech po $120^\circ$ a~na zemi jsou připevněná ke kolíkům ve vzdálenosti asi 1,15\,m od stožáru. Na každém lanku je napínák, kterým se lanko dotáhne a~stožár se vyrovná do svislé polohy. Směry lanek jsem zvolil tak, aby nevedly přes krabici ani přes ramena s~čidly.
+
+\subsection{Materiál a výroba venkovních dílů}
+
+Venkovní tištěné díly budou vytištěné z~materiálu PETG. Držák štítu leží při tisku celou spodní plochou na podložce a~nepotřebuje podpěry. Rozšíření srážkoměru se tiskne okrajem dolů. Šrouby, matice, závitová tyč a~hadicové spony jsou nerezové, aby venku nekorodovaly. Rozměry koupených dílů jsem převzal z~údajů prodejců a~z~výkresu výrobce srážkoměru. Po dodání všech součástek je přeměřím a~model podle nich případně doladím.
+
+Celý model obou modulů je k~dispozici také jako interaktivní 3D prohlížeč, ve kterém jsou všechny díly očíslované a~popsané a~ve kterém se dají jednotlivé části přiblížit, rozložit nebo zobrazit v~řezu.
