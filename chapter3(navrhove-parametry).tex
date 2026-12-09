@@ -1,7 +1,7 @@
 \chapter{Návrhové parametry}
 \label{ch:param}
 
-Návrhové parametry určují, co bude meteostanice umět a~jaké požadavky musí splňovat. Vycházejí ze zadání práce a~z~rešerší, ve kterých jsem porovnal možná řešení, a~u~každého parametru uvádějí zvolené čidlo nebo řešení a~způsob ověření (tabulka~\ref{tab:parametry}). Mechanickou a~elektronickou část navrhuji v~samostatných kapitolách, v~této kapitole zbývá ještě základní návrh programu.
+Návrhové parametry určují, co bude meteostanice umět a~jaké požadavky musí splňovat. Vycházejí ze zadání práce a~z~rešerší, ve kterých jsem porovnal možná řešení, a~u~každého parametru uvádějí zvolené čidlo nebo řešení a~způsob ověření (tabulka~\ref{tab:parametry}). Mechanickou, elektronickou a~programovou část popisuji v~samostatných kapitolách.
 
 \section{Základní funkce}
 
@@ -35,29 +35,3 @@ Historie a~zavlažování & Patnáctiminutové souhrny, historie nejméně 7~dn�
 \hline
 \end{tabularx}}
 \end{table}
-
-\section{Programová část}
-
-Venkovní modul měří čidla a~odesílá data, vnitřní modul je přijímá, ukládá, zobrazuje a~vyhodnocuje, protože má displej a~připojení k~internetu. Impulsy z~anemometru a~srážkoměru počítá procesor v~přerušení, takže se žádný impuls neztratí a~měření se nepřeruší. Zákmity kontaktů program ignoruje: u~srážkoměru impulsy kratší než 100\,ms, u~anemometru kratší než 5\,ms, protože při rychlosti 50\,m/s~\cite{fineoffset} přicházejí impulsy asi po 13\,ms.
-
-Rychlost větru se počítá z~impulsů anemometru za tři sekundy. Protože jeden impuls za sekundu odpovídá 2,4\,km/h~\cite{macek}, je rozlišení jedné hodnoty 0,8\,km/h. Tři sekundy jsem zvolil jako kompromis mezi rozlišením a~zachycením nárazů. Směr větru se přiřadí jedné ze 16~poloh (krok 22,5$^\circ$)~\cite{sparkfun,macek} a~průměruje se z~vektorů pomocí sinu a~kosinu, protože obyčejný průměr 350$^\circ$ a~10$^\circ$ by vyšel 180$^\circ$.
-
-Čidlo BME280 pracuje v~režimu vynuceného měření (anglicky \textit{forced mode}) jednou za minutu s~nadvzorkováním $\times$1~a~vypnutým filtrem IIR, což výrobce doporučuje pro sledování počasí~\cite{bme280}. Čip tak většinu času spí a~neohřívá se. Stejně často venkovní modul pošle vnitřnímu zprávu pomocí ESP-NOW~\cite{espnow} s~naměřenými hodnotami a~celkovým počtem překlopení srážkoměru, aby se při ztrátě zprávy nezapomněla žádná srážka. ESP-NOW využívá rádio přímo v~procesorech a~vyžaduje stejný kanál~\cite{espnow}, proto venkovní modul vysílá na kanálu routeru.
-
-Z~minutových hodnot vnitřní modul po patnácti minutách vytvoří souhrn a~uloží ho do paměti flash, čas získá z~internetu protokolem NTP. Za sedm dní vznikne $7 \cdot 24 \cdot 4 = 672$ souhrnů, které zabírají zlomek paměti flash 16\,MB~\cite{espd}, proto nepotřebuji kartu microSD. Displej zobrazuje aktuální hodnoty a~grafy historie a~jas se mění podle čidla VEML7700. Hodnoty vnitřní modul odesílá do online služby, ze které je zobrazí webová stránka, službu zvolím v~praktické části. Úhrn srážek se počítá jako počet překlopení krát $h_1$ z~rovnice~(\ref{eq:vyska}).
-
-Doporučení k~zavlažování vychází z~toho, že rostliny potřebují tolik vody, kolik se jí odpaří. Výpar odhadnu z~referenční evapotranspirace $\mathrm{ET}_0$, což je množství vody, které se za den odpaří z~referenčního trávníku~\cite{fao56}. Protože meteostanice sluneční záření neměří (VEML7700 měří osvětlení v~luxech), použiji Hargreavesovu rovnici~(\ref{eq:hargreaves}), která potřebuje jen teplotu~\cite{fao56}
-
-\begin{equation}
-\mathrm{ET}_0 = 0{,}0023 \cdot (T_{\text{prům}} + 17{,}8) \cdot \sqrt{T_{\max} - T_{\min}} \cdot R_{\mathrm{a}},
-\label{eq:hargreaves}
-\end{equation}
-
-\noindent kde $\mathrm{ET}_0$ je výpar v~mm za den, $T_{\text{prům}}$, $T_{\max}$ a~$T_{\min}$ průměrná, nejvyšší a~nejnižší denní teplota ve~$^\circ$C ze souhrnů a~$R_{\mathrm{a}}$ záření na horní hranici atmosféry v~mm za den, které závisí jen na zeměpisné šířce a~dni v~roce a~spočítá se podle~\cite{fao56}. Výpar za posledních sedm dní porovnám se srážkami podle rovnice~(\ref{eq:deficit})
-
-\begin{equation}
-D = \sum \mathrm{ET}_0 - \sum R,
-\label{eq:deficit}
-\end{equation}
-
-\noindent kde $D$ je vodní deficit v~mm, $\sum \mathrm{ET}_0$ součet výparu a~$\sum R$ součet srážek za sedm dní. Protože 1\,mm odpovídá 1~litru na metr čtvereční, lze hodnoty přímo porovnat. Pokud je $D$ větší než nula, zařízení doporučí zálivku s~dávkou $D$, jinak ji nedoporučí. Žádný ventil neovládá, doporučení jen zobrazí.

@@ -24,7 +24,7 @@ Vnitřní modul je postavený na desce ESPD-3.5$''$ s~procesorem ESP32-S3, dotyk
 
 \section{Deska plošných spojů}
 
-Součásti v~krabici venkovního modulu propojuje deska plošných spojů, kterou jsem navrhl v~programu KiCad. Deska je jednostranná o~rozměrech 66~$\times$ 69\,mm, protože ji chci vyrobit leptáním ve škole, a~cesty jsou široké 1,2 až 2\,mm, aby se dobře leptaly. Obsahuje 22 součástek a~tři montážní otvory pro šrouby M3. Všechny součástky kromě pojistky se pájejí do otvorů. Řídicí jednotka je zasunutá do dutinkových lišt a~měnič MP1584 je malý modul, který se ke čtyřem pájecím bodům připojí drátky. Před zasunutím řídicí jednotky nastavím výstup měniče na 5,0\,V, protože jednotka snese nejvýše 5,5\,V~\cite{esp32c3lpkit}. Přehled součástek je v~tabulce~\ref{tab:dps}.
+Součásti v~krabici venkovního modulu propojuje deska plošných spojů, kterou jsem navrhl v~programu KiCad. Deska je jednostranná o~rozměrech 66~$\times$ 69\,mm. Obsahuje 22 součástek a~tři montážní otvory pro šrouby M3. Všechny součástky kromě pojistky se pájejí do otvorů. Řídicí jednotka je zasunutá do dutinkových lišt a~měnič MP1584 je malý modul, který se ke čtyřem pájecím bodům připojí drátky. Před zasunutím řídicí jednotky nastavím výstup měniče na 5,0\,V, protože jednotka snese nejvýše 5,5\,V~\cite{esp32c3lpkit}. Přehled součástek je v~tabulce~\ref{tab:dps}.
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
@@ -68,8 +68,4 @@ U2 & ESP32-C3-LPKit & řídicí jednotka \\
 \end{minipage}
 \end{center}
 
-Čidla větru a~srážek se připojují přes konektory RJ11, které jsou na kabelech sady. Než desku objednám nebo vyleptám, ověřím multimetrem, které žíly kabelů ze sady vedou jaký signál.
-
-\section{Ověření elektronické části}
-
-Na konci napájecího kabelu změřím napětí a~odběr modulu. Po odpojení napájení se musí oba moduly samy spustit. Hodnoty všech čidel se musí zobrazit na displeji vnitřního modulu.
+Čidla větru a~srážek se připojují přes konektory RJ11, které jsou na kabelech sady. Než desku vyrobím, ověřím multimetrem, které žíly kabelů ze sady vedou jaký signál.
