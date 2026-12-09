@@ -1,0 +1,39 @@
+\chapter{Mechanická část}
+\label{ch:mech}
+
+Mechanická část popisuje, z~čeho se meteostanice skládá, a~zdůvodňuje zvolený materiál a~rozměry. Podrobnou konstrukci obou modulů včetně 3D modelů obsahuje kapitola~\ref{ch:konstrukce}.
+
+\section{Venkovní modul}
+
+Venkovní modul tvoří stožár, na jehož vrcholu jsou čidla větru, pod nimi srážkoměr a~níže radiační štít s~čidly teploty, vlhkosti a~osvětlení. Pod štítem je na stožáru krabice s~elektronikou. Většinu mechanických částí tvoří sada čidel LaskaKit pro stanice WH1080 a~WH1090~\cite{sadacidel} s~anemometrem, směrovkou, stožárem, držáky, srážkoměrem a~štítem, takže uchycení čidel nemusím sám navrhovat. Vlastní tištěné jsou jen díly, které sada neobsahuje: rozšíření nálevky srážkoměru a~držák radiačního štítu.
+
+\section{Srážkoměr a~rozšíření nálevky}
+
+Srážkoměr bude kyvný, typ MS-WH-SP-RG ze sady~\cite{sadacidel}. Podle prodejce odpovídá jedno překlopení 0,2794\,mm srážek~\cite{srazkomerrg}, výrobce Misol v~návodu uvádí 0,3\,mm~\cite{macek}. Obě hodnoty jsou jmenovité, a~proto skutečnou hodnotu určím kalibrací. Rozlišení nejvýše 0,5\,mm splňuje srážkoměr s~oběma hodnotami a~voda se po překlopení sama vyprázdní. Nálevku přesto rozšířím 3D tištěným rozšířením, protože větší záchytná plocha zmenší výšku srážek na jedno překlopení. Objem vody na jedno překlopení zůstává stejný, a~proto novou výšku srážek spočítám podle rovnice~(\ref{eq:vyska})
+
+\begin{equation}
+h_1 = h_0 \cdot \frac{A_0}{A_1},
+\label{eq:vyska}
+\end{equation}
+
+\noindent kde $h_0 = 0{,}2794$\,mm je výška srážek na jedno překlopení u~původní nálevky~\cite{srazkomerrg} a~$A_0$ a~$A_1$ jsou plochy původní a~rozšířené nálevky. Původní nálevka má plochu asi 50\,cm$^2$ a~rozšíření navrhuji s~plochou 100\,cm$^2$, takže podle rovnice vychází $h_1 \approx 0{,}14$\,mm. Plochu původní nálevky ještě přeměřím a~výsledek ověřím kalibrací s~odměřeným objemem vody.
+
+\section{Radiační štít a~čidla}
+
+Čidla teploty a~vlhkosti budou v~odvětraném radiačním štítu o~rozměrech 70~$\times$ 145\,mm ze sady~\cite{sadacidel}. Podle příručky MANCLIM chrání štít teploměr před přímým sluncem, srážkami a~teplem vyzařovaným zemí a~teploměr se umísťuje 1,25~až 2\,m nad zem~\cite{manclim}, proto štít umístím do výšky asi 2\,m. Uvnitř bude svisle sonda BME280 o~průměru 16\,mm a~délce 121\,mm s~kabelem 1\,m~\cite{bmesonda} a~nad štítem na držáku čidlo osvětlení VEML7700~\cite{veml7700}, které před deštěm ochrání průhledný kryt. Štít se prodává bez držáku, proto jsem navrhl vlastní držák s~ramenem 200\,mm, který štít drží dál od stožáru, protože se stožár na slunci ohřívá.
+
+\section{Krabice s~elektronikou}
+
+Elektroniku ochrání venkovní plastová krabice o~rozměrech 241~$\times$ 180~$\times$ 95\,mm s~krytím IP65~\cite{krabice}, která s~rezervou splňuje požadavek IP54. Hotovou krabici jsem zvolil proto, že krytí u~ní zaručuje výrobce a~dodává se s~držákem na stožár. Rozměry krabice stačí na desku plošných spojů i~na kabely, které do ní vedou zespodu těsnicími vývodkami. Bude na stinné straně stožáru, aby se elektronika nepřehřívala, a~nejvýše 1\,m od štítu, aby kabel sondy dosáhl až do krabice.
+
+\section{Vnitřní modul}
+
+Vnitřní modul tvoří displej ESPD-3.5$''$~\cite{espd} v~krytu z~PLA. Vnější rozměry krytu 116~$\times$ 76~$\times$ 96\,mm vycházejí z~rozměrů desky displeje (asi 99~$\times$ 55~$\times$ 11\,mm) a~z~místa pro čidlo a~kabely. Čidlo BME280~\cite{bmemodul} je v~oddělené větrané komůrce, aby ho neohřívala elektronika.
+
+\section{Materiál}
+
+Venkovní díly vytisknu z~PETG, který je podle výrobce odolný proti vodě a~vlhkosti~\cite{prusapetg}, protože budou trvale venku. Vnitřní kryt vytisknu z~PLA, který se dobře tiskne a~uvnitř místnosti plně vyhovuje. Šrouby, matice, závitová tyč a~spony jsou nerezové, aby nekorodovaly.
+
+\section{Ověření mechanické části}
+
+Pevnost uchycení ověřím kontrolou, že čidla nemají vůli, a~polohu srážkoměru vodováhou. Teplotu ve štítu porovnám s~teploměrem ve stínu. Těsnost krabice ověřím postřikem vodou ze všech stran a~kontrolou, že je uvnitř sucho.

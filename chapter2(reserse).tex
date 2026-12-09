@@ -36,9 +36,9 @@ Jednou z~možností vlastní stavby je váhový srážkoměr s~tenzometrem (obr�
 
 Optický srážkoměr nesbírá vodu, ale srážky odhaduje. Z~čočky se vysílá infračervené světlo, které se odráží zpět k~detektorům. Když na čočku dopadnou kapky, část světla unikne ven. Senzor změnu intenzity světla vyhodnotí a~určí z~ní velikost kapky~\cite{cnx}. Příkladem je Hydreon RG-15, který nemá žádné pohyblivé části. Jeho výstup napodobuje kyvný kyblík a~k~dispozici je i~sériové rozhraní. Nominální přesnost je $\pm$10\,\%, v~terénu se ale podle výrobce může lišit a~za mrazu senzor srážky nezaznamená~\cite{rg15}. Existují i~další principy, například piezoelektrické nebo radarové, ty se ale používají hlavně v~komplexnějších čidlech, proto se jim dál nevěnuji.
 
-\section{Porovnání principů}
+\section{Porovnání principů}\label{sec:srazky-por}
 
-Tabulka~\ref{tab:srazky} shrnuje hlavní vlastnosti popsaných principů a~konkrétních řešení a~obrázek~\ref{fig:srazkomery} ukazuje po jednom zástupci každého principu. Kyvné srážkoměry mají kontaktní výstup, některé i~rozhraní RS485, váhový OTT Pluvio$^2$ S a~optický Hydreon RG-15 mají digitální rozhraní.
+Tabulka~\ref{tab:srazky} shrnuje hlavní vlastnosti popsaných principů a~konkrétních řešení a~obrázek~\ref{fig:srazkomery} ukazuje po jednom zástupci každého principu. Rozlišení říká, jakou nejmenší výšku srážek čidlo rozliší, přesnost udává, o~kolik se naměřená hodnota může lišit od skutečné. Kyvné srážkoměry mají rozlišení 0,2 až 0,3\,mm; přesnost je u~Davisu, Riky a~BGT $\pm$2 až $\pm$4\,\%, u~Misolu 0,3\,mm. Nejpřesnější je váhový OTT Pluvio$^2$ S ($\pm$1\,\%), ale je těžký, a~optický Hydreon RG-15 nemá žádné pohyblivé části, ale má nejhorší přesnost ($\pm$10\,\%). Kyvné srážkoměry mají jednoduchý kontaktní výstup, některé i~rozhraní RS485, tedy sériovou sběrnici pro delší vedení, na kterou lze připojit více čidel. OTT Pluvio$^2$ S dává kromě impulsů data přes SDI-12, což je sériové rozhraní určené pro čidla, a~přes RS485. Hydreon RG-15 má výstup typu open-collector, tedy tranzistor, který jen spíná signál k~zemi a~chová se jako kontakt, a~sériové rozhraní RS232.
 
 \newcolumntype{Y}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash}X}
 
@@ -76,7 +76,7 @@ Hydreon RG-15 & 0,2\,mm & $\pm$10\,\% & open-collector, sériový (RS232) \\
 
 \vspace{0.3em}
 {\scriptsize
-Poznámky: přesnost je podle zdrojů uvedených v~titulku tabulky. U~Misolu je to 0,3\,mm do úhrnu 1\,000\,mm, u~Davisu $\pm$3\,\% nebo jedno překlopení, u~Riky $\pm$4\,\% při srážkách 2\,mm/min, u~BGT $\pm$2\,\% do 240\,mm/h a~u~OTT $\pm$0,1\,mm nebo $\pm$1\,\%.\par}
+Poznámky: přesnost je podle zdrojů uvedených v~titulku tabulky. U~Misolu je to 0,3\,mm do úhrnu 1\,000\,mm, u~Davisu $\pm$3\,\% nebo jedno překlopení, u~Riky $\pm$4\,\% při srážkách 2\,mm/min, u~BGT $\pm$2\,\% do 240\,mm/h a~u~OTT $\pm$0,1\,mm nebo $\pm$1\,\%. Zkratka UV-ABS označuje plast ABS odolný proti ultrafialovému záření.\par}
 \end{minipage}
 \end{center}
 
@@ -139,9 +139,9 @@ Ultrazvukový anemometr nemá žádné pohyblivé části. Jeho měniče si po d
 
 Vrtulkový anemometr má vrtuli na vodorovné ose, která se natáčí proti větru, takže jedním čidlem měří rychlost i~směr. Používá se hlavně u~profesionálních stanic a~na letištích, proto se mu dál nevěnuji.
 
-\section{Porovnání řešení}
+\section{Porovnání řešení}\label{sec:vitr-por}
 
-Tabulka~\ref{tab:vitr} shrnuje tři řešení, ke kterým jsem našel dokumentaci, a~dvě z~nich jsou na obrázku~\ref{fig:vitr}. U~Misolu se pohybují misky a~směrovka, zatímco ultrazvukový Calypso ULP nemá žádné pohyblivé části~\cite{calypso}. Údaje v~tabulce jsou převzaté ze zdrojů uvedených v~jejím titulku.
+Tabulka~\ref{tab:vitr} shrnuje tři řešení, ke kterým jsem našel dokumentaci, a~dvě z~nich jsou na obrázku~\ref{fig:vitr}. U~Misolu se pohybují misky a~směrovka, zatímco ultrazvukový Calypso ULP nemá žádné pohyblivé části~\cite{calypso}. Údaje v~tabulce jsou převzaté ze zdrojů uvedených v~jejím titulku. Miskový anemometr s~kontaktním výstupem od Misolu má přesnost $\pm$1\,m/s do 10\,m/s, ultrazvukový Calypso ULP je přesnější ($\pm$0,1\,m/s při 10\,m/s), ale má jen digitální rozhraní, které musí mikrokontrolér obsloužit. Rika nabízí kromě impulsů i~napětí a~výstup 4 až 20\,mA, což je proudová smyčka, ve které proud odpovídá rozsahu měření. Rozhraní RS485 je sériová sběrnice pro delší vedení, Modbus je protokol, kterým se po ní čidlo čte, a~UART je základní sériové rozhraní mikrokontroléru.
 
 \begin{figure}[htbp]
 \centering
@@ -208,11 +208,11 @@ Teploměry využívají toho, že se s~teplotou mění některá vlastnost mater
 
 \subsection{Vlhkost}
 
-Relativní vlhkost říká, kolik vodní páry je ve vzduchu v~poměru k~tomu, kolik by se jí při dané teplotě do vzduchu vešlo. Často se používají kapacitní senzory vlhkosti. Uvnitř je malý kondenzátor, jehož izolační vrstva z~polymeru pohlcuje vodní páru, a~tím se mění jeho kapacita~\cite{rotronic}. Čip kapacitu změří a~přepočítá na procenta vlhkosti. Relativní vlhkost ale závisí také na teplotě, proto senzor vlhkosti měří zároveň i~teplotu.
+Relativní vlhkost (RH, anglicky \textit{relative humidity}) říká, kolik vodní páry je ve vzduchu v~poměru k~tomu, kolik by se jí při dané teplotě do vzduchu vešlo. Často se používají kapacitní senzory vlhkosti. Uvnitř je malý kondenzátor, jehož izolační vrstva z~polymeru pohlcuje vodní páru, a~tím se mění jeho kapacita~\cite{rotronic}. Čip kapacitu změří a~přepočítá na procenta vlhkosti. Relativní vlhkost ale závisí také na teplotě, proto senzor vlhkosti měří zároveň i~teplotu.
 
 \subsection{Tlak}
 
-Tlak vzduchu se dnes měří malými křemíkovými senzory. Uvnitř je tenká membrána, která se vlivem tlaku trochu prohne, a~toto prohnutí se převede na elektrický signál. Piezorezistivní senzory mají na membráně tenzometry, jejichž odpor se při prohnutí mění~\cite{bmp280}. Čip signál digitalizuje a~obvykle ho ještě opraví podle teploty. Tlak ale s~nadmořskou výškou klesá, proto se pro porovnání s~předpovědí přepočítává na hladinu moře. Principy všech tří veličin shrnuje tabulka~\ref{tab:principy}.
+Tlak vzduchu se dnes měří malými křemíkovými senzory. Uvnitř je tenká membrána, která se vlivem tlaku trochu prohne, a~toto prohnutí se převede na elektrický signál. Piezorezistivní senzory mají na membráně tenzometry, jejichž odpor se při prohnutí mění~\cite{bmp280}. Čip signál digitalizuje a~obvykle ho ještě opraví podle teploty. Tlak ale s~nadmořskou výškou klesá, proto se pro porovnání s~předpovědí přepočítává na hladinu moře. Principy všech tří veličin shrnuje tabulka~\ref{tab:principy}: teplotu určuje napětí na polovodičovém přechodu, vlhkost kapacita polymerové vrstvy a~tlak odpor tenzometrů na prohnuté membráně.
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
@@ -234,15 +234,15 @@ Tlak & piezorezistivní & odpor tenzometrů na membráně \\
 \end{minipage}
 \end{center}
 
-\section{Kombinované senzory}
+\section{Kombinované senzory}\label{sec:komb}
 
 Kombinovaný senzor má několik měřicích prvků v~jednom pouzdře. Prvky sdílejí napájení i~sběrnici, takže stačí jedna součástka a~jedno propojení s~mikrokontrolérem. Naměřená teplota se navíc používá k~opravě vlhkosti a~tlaku, protože oba tyto údaje na ní závisejí.
 
-Existují tři hlavní varianty. Senzory teploty a~vlhkosti se hodí pro měření stavu vzduchu~\cite{sht4x}. Senzory teploty a~tlaku se používají tam, kde na vlhkosti nezáleží~\cite{bmp280}. Nejkomplexnější jsou senzory, které měří všechny tři veličiny najednou~\cite{bme280}. Příklady jednotlivých variant jsou v~tabulce~\ref{tab:kombinovane}.
+Existují tři hlavní varianty. Senzory teploty a~vlhkosti se hodí pro měření stavu vzduchu~\cite{sht4x}. Senzory teploty a~tlaku se používají tam, kde na vlhkosti nezáleží~\cite{bmp280}. Nejkomplexnější jsou senzory, které měří všechny tři veličiny najednou~\cite{bme280}. Příklady jednotlivých variant jsou v~tabulce~\ref{tab:kombinovane}, kde je kromě nich i~levný senzor DHT22, který měří teplotu a~vlhkost a~s~mikrokontrolérem komunikuje po jednom datovém vodiči~\cite{dht22}.
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
-\captionof{table}[Příklady kombinovaných senzorů]{Příklady kombinovaných senzorů~\cite{bmp280,sht4x,bme280}}
+\captionof{table}[Příklady kombinovaných senzorů]{Příklady kombinovaných senzorů~\cite{bmp280,sht4x,bme280,dht22}}
 \label{tab:kombinovane}
 \small
 \renewcommand{\arraystretch}{1.25}
@@ -256,18 +256,35 @@ BMP280 & ano & ne & ano & I2C, SPI \\
 \hline
 BME280 & ano & ano & ano & I2C, SPI \\
 \hline
+DHT22 & ano & ano & ne & jeden datový vodič \\
+\hline
 \end{tabularx}
 \end{minipage}
 \end{center}
 
-\section{Radiační štít}
+Z~tabulky je vidět, že BME280 jako jediný měří všechny tři veličiny najednou, SHT45 a~DHT22 měří teplotu a~vlhkost a~BMP280 teplotu a~tlak. Rozhraní I2C je dvouvodičová a~SPI čtyřvodičová sběrnice, obě se běžně používají pro připojení čidel k~mikrokontroléru. DHT22 používá vlastní jednovodičové rozhraní. Podle výrobce má přesnost teploty lepší než $\pm$0,5\,$^\circ$C a~vlhkosti obvykle $\pm$2\,\%\,RH~\cite{dht22}.
 
-Teploměr na slunci ukazuje víc než skutečná teplota vzduchu, protože ho ohřívá sluneční záření. Proto se čidlo dává do radiačního štítu. Je to kryt z~bílého materiálu, který stíní před sluncem a~deštěm, ale pustí dovnitř vzduch. Podle toho, jak vzduch štítem proudí, se rozlišují dva hlavní typy:
+\section{Radiační štít}\label{sec:stit}
 
-\begin{itemize}
-\item \textit{Pasivní štíty} nemají ventilátor, takže nepotřebují napájení. Příkladem je Davis 7714~\cite{davis7714}.
-\item \textit{Aktivně větrané štíty} mají ventilátor, který vzduch nasává i~za bezvětří, ale potřebují energii.
-\end{itemize}
+Teploměr na slunci ukazuje víc než skutečná teplota vzduchu, protože ho ohřívá sluneční záření. Proto se čidlo dává do radiačního štítu. Je to kryt z~bílého materiálu, který stíní před sluncem a~deštěm, ale pustí dovnitř vzduch. Podle toho, jak vzduch štítem proudí, se rozlišují dva hlavní typy (tabulka~\ref{tab:stity}). Pasivní štíty nemají ventilátor, takže nepotřebují napájení. Aktivně větrané štíty mají ventilátor, který vzduch nasává i~za bezvětří, ale potřebují energii.
+
+\begin{center}
+\noindent\begin{minipage}{\textwidth}
+\captionof{table}{Typy radiačních štítů}
+\label{tab:stity}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|Y{1.0}|Y{0.7}|Y{0.9}|Y{1.0}|}
+\hline
+\textbf{Typ} & \textbf{Ventilátor} & \textbf{Napájení} & \textbf{Příklad} \\
+\hline
+Pasivní štít & ne & nepotřebuje & Davis 7714~\cite{davis7714} \\
+\hline
+Aktivně větraný štít & ano & potřebuje & -- \\
+\hline
+\end{tabularx}
+\end{minipage}
+\end{center}
 
 Davis 7714 je na obrázku~\ref{fig:stit}. Je složený z~několika bílých desek naskládaných nad sebou, takže vzduch může štítem volně proudit a~čidlo je přitom stíněné před přímým sluncem. Nahoře je držák, kterým se štít upevňuje na trubku nebo na dřevěný povrch~\cite{davis7714}. Štít ale nevyřeší všechno: studie ukazuje, že i~se štítem může být měření teploty na slunci zkreslené a~že hodně záleží na proudění vzduchu~\cite{teichmann}.
 

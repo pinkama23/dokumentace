@@ -1,0 +1,75 @@
+\chapter{Elektronická část}
+\label{ch:elektro}
+
+Elektronická část popisuje napájení obou modulů, řídicí jednotky a~desku plošných spojů (DPS) venkovního modulu. Zvolená čidla a~komunikaci shrnuje kapitola~\ref{ch:param}.
+
+\section{Napájení}
+
+Oba moduly budou napájené bezpečným nízkým napětím z~adaptérů uvnitř domu: vnitřní modul USB adaptérem 5\,V, venkovní adaptérem 12\,V, který je spojený s~krabicí dvoužilovým kabelem dlouhým až 20\,m, a~měničem 12\,$\rightarrow$\,5\,V v~krabici. Napětí 12\,V jsem zvolil proto, že při stejném výkonu je proud menší a~na dlouhém kabelu se ztratí méně napětí. Úbytek napětí spočítám podle rovnice~(\ref{eq:ubytek})
+
+\begin{equation}
+\Delta U = I \cdot R = I \cdot \rho \cdot \frac{2l}{S},
+\label{eq:ubytek}
+\end{equation}
+
+\noindent kde $I$ je proud, $\rho$ rezistivita mědi 0,0175\,$\Omega\cdot$mm$^2$/m, $l$ délka a~$S$ průřez kabelu. Délku násobím dvěma, protože proud teče tam i~zpět. Pro $l = 20$\,m, $S = 0{,}75$\,mm$^2$ a~$I = 0{,}2$\,A vychází úbytek asi 0,19\,V, tedy méně než 2\,\% napětí 12\,V. Při napájení stejným kabelem napětím 5\,V a~proudem 0,35\,A by byl úbytek asi 0,33\,V, tedy 6,5\,\% napětí, proto vedu kabelem 12\,V a~napětí snižuji až v~krabici.
+
+Odběr venkovního modulu jsem zatím jen odhadl, proto jsem pro výpočet zvolil proud 0,2\,A s~rezervou. Adaptér musí dodat aspoň tento proud a~vratná pojistka 0,5\,A na desce chrání modul před zkratem. Skutečný odběr změřím po sestavení.
+
+\section{Řídicí jednotky}
+
+Venkovní modul řídí deska ESP32-C3-LPKit o~rozměrech 34,2~$\times$ 25,6~$\times$ 7\,mm, kterou lze napájet napětím 3,5~až 5,5\,V~\cite{esp32c3lpkit}. Její devět digitálních a~pět analogových vstupů a~výstupů~\cite{esp32c3lpkit} s~rezervou stačí: anemometr a~srážkoměr zabírají po jednom digitálním vstupu, směrovka jeden analogový a~čidla BME280 a~VEML7700 sdílejí sběrnici I2C, kde se nepletou, protože mají různé adresy~\cite{bme280,veml7700}.
+
+Vnitřní modul je postavený na desce ESPD-3.5$''$ s~procesorem ESP32-S3, dotykovým displejem 3,5$''$ (480~$\times$ 320), pamětí flash 16\,MB a~konektory \textmu Šup pro I2C, kterou lze napájet napětím 3,7~až 6\,V~\cite{espd}. Čidla se připojí přímo k~desce, takže vnitřní modul vlastní DPS nepotřebuje.
+
+\section{Deska plošných spojů}
+
+Součásti v~krabici venkovního modulu propojuje deska plošných spojů, kterou jsem navrhl v~programu KiCad. Deska je jednostranná o~rozměrech 66~$\times$ 69\,mm, protože ji chci vyrobit leptáním ve škole, a~cesty jsou široké 1,2 až 2\,mm, aby se dobře leptaly. Obsahuje 22 součástek a~tři montážní otvory pro šrouby M3. Všechny součástky kromě pojistky se pájejí do otvorů. Řídicí jednotka je zasunutá do dutinkových lišt a~měnič MP1584 je malý modul, který se ke čtyřem pájecím bodům připojí drátky. Před zasunutím řídicí jednotky nastavím výstup měniče na 5,0\,V, protože jednotka snese nejvýše 5,5\,V~\cite{esp32c3lpkit}. Přehled součástek je v~tabulce~\ref{tab:dps}.
+
+\begin{center}
+\noindent\begin{minipage}{\textwidth}
+\captionof{table}{Součástky na desce plošných spojů}
+\label{tab:dps}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|Y{0.45}|Y{1.15}|Y{1.6}|}
+\hline
+\textbf{Označení} & \textbf{Součástka} & \textbf{K čemu slouží} \\
+\hline
+J1 & svorkovnice 2pólová & přívod 12\,V \\
+\hline
+F1 & vratná pojistka 0,5\,A & ochrana proti zkratu \\
+\hline
+D1 & dioda 1N5819 & ochrana proti přepólování \\
+\hline
+D2 & TVS dioda P6KE18A & ochrana před napěťovými špičkami z~dlouhého kabelu \\
+\hline
+C1, C2 & 100\,\textmu F, 100\,nF & vyhlazení napětí na vstupu měniče \\
+\hline
+U1 & měnič MP1584EN (modul) & snížení napětí z~12 na 5\,V \\
+\hline
+C3, C4 & 100\,\textmu F, 100\,nF & vyhlazení napětí 5\,V \\
+\hline
+R1, D3 & 1\,k$\Omega$, LED & kontrolka napájení \\
+\hline
+J2 & konektor RJ11 & směrovka a~anemometr \\
+\hline
+J3 & konektor RJ11 & srážkoměr \\
+\hline
+R2, R4, R6 & 10\,k$\Omega$ & rezistory, které drží vstup na 3,3\,V, dokud kontakt čidla nesepne \\
+\hline
+R3, R5, R7 & 1\,k$\Omega$ & sériové rezistory v~signálech čidel \\
+\hline
+C5, C6 & 100\,nF & potlačení zákmitů kontaktů anemometru a~srážkoměru \\
+\hline
+U2 & ESP32-C3-LPKit & řídicí jednotka \\
+\hline
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+Čidla větru a~srážek se připojují přes konektory RJ11, které jsou na kabelech sady. Než desku objednám nebo vyleptám, ověřím multimetrem, které žíly kabelů ze sady vedou jaký signál.
+
+\section{Ověření elektronické části}
+
+Na konci napájecího kabelu změřím napětí a~odběr modulu. Po odpojení napájení se musí oba moduly samy spustit. Hodnoty všech čidel se musí zobrazit na displeji vnitřního modulu.
