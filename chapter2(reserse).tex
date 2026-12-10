@@ -1,12 +1,8 @@
 \chapter{Měření srážek}
 
-\section{Požadavky}
+Srážkoměr zjišťuje, kolik vody spadne na danou plochu, a~výsledek se udává v~milimetrech. Pro meteostanici je důležité, aby bylo měření stabilní a~opakovatelné a~aby signál srážkoměru zvládl zpracovat mikrokontrolér. Následující podkapitoly popisují kyvný, váhový a~optický princip měření a~na konci kapitoly je porovnávám.
 
-Srážkoměr bude součástí venkovního modulu, takže musí dlouhodobě fungovat venku a~jeho signál musí zvládnout zpracovat mikrokontrolér. Naměřená data se použijí pro 15minutové souhrny, pro denní a~týdenní přehled srážek a~pro jednoduché doporučení k~zavlažování, proto musí být měření stabilní a~opakovatelné. Srážkoměr se má dát snadno zapojit a~naprogramovat, mělo by být možné ho koupit v~evropském obchodě a~výhodou je dostupná dokumentace.
-
-\section{Principy měření}
-
-\subsection{Kyvný kyblík}
+\section{Kyvný kyblík}
 
 Nejběžnější je srážkoměr s~kyvným kyblíkem (anglicky \textit{tipping bucket}). Voda ze sběrné nálevky teče do kyvné nádobky se dvěma komorami. Jakmile se jedna komora naplní na určitý objem, nádobka se převrátí, voda vyteče a~začne se plnit druhá komora. Při každém převrácení magnet sepne jazýčkový kontakt, který vytvoří jeden impuls. Jeden impuls tak odpovídá pevně dané výšce srážek (obrázek~\ref{fig:kyblik}). U~srážkoměrů pro malé meteostanice odpovídá jedno překlopení například 0,2794\,mm srážek~\cite{sparkfun}, u~srážkoměru Misol WH-SP-RG je to 0,3\,mm~\cite{macek}.
 
@@ -19,7 +15,7 @@ Nejběžnější je srážkoměr s~kyvným kyblíkem (anglicky \textit{tipping b
 
 Výstup je pro mikrokontrolér velmi jednoduchý. Kontakt neobsahuje žádnou aktivní elektroniku, takže stačí počítat jeho sepnutí~\cite{sparkfun}. Srážkoměr bez vytápění, jako je Misol WH-SP-RG, měří pouze dešťové srážky~\cite{macek}. Vytápění bývá k~dispozici jako volitelná výbava~\cite{rika}.
 
-\subsection{Váhový princip}
+\section{Váhový princip}
 
 Při váhovém principu se voda zachycuje do nádoby a~její hmotnost se měří snímačem síly. Z~hmotnosti vody a~z~plochy nálevky se pak spočítá, kolik srážek spadlo. Takový srážkoměr nemá žádné překlápěcí části. Příkladem je OTT Pluvio$^2$ S, který vodu váží uzavřeným snímačem síly. Samotný přístroj má hmotnost asi 7,8\,kg (bez vody) a~používá se například v~klimatologii a~při meteorologických pozorováních~\cite{ott}.
 
@@ -32,7 +28,7 @@ Jednou z~možností vlastní stavby je váhový srážkoměr s~tenzometrem (obr�
 \label{fig:vahovy}
 \end{figure}
 
-\subsection{Optické a~další principy}
+\section{Optické a~další principy}
 
 Optický srážkoměr nesbírá vodu, ale srážky odhaduje. Z~čočky se vysílá infračervené světlo, které se odráží zpět k~detektorům. Když na čočku dopadnou kapky, část světla unikne ven. Senzor změnu intenzity světla vyhodnotí a~určí z~ní velikost kapky~\cite{cnx}. Příkladem je Hydreon RG-15, který nemá žádné pohyblivé části. Jeho výstup napodobuje kyvný kyblík a~k~dispozici je i~sériové rozhraní. Nominální přesnost je $\pm$10\,\%, v~terénu se ale podle výrobce může lišit a~za mrazu senzor srážky nezaznamená~\cite{rg15}. Existují i~další principy, například piezoelektrické nebo radarové, ty se ale používají hlavně v~komplexnějších čidlech, proto se jim dál nevěnuji.
 
@@ -44,7 +40,7 @@ Tabulka~\ref{tab:srazky} shrnuje hlavní vlastnosti popsaných principů a~konkr
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
-\captionof{table}[Porovnání principů a~řešení měření srážek]{Porovnání principů a~řešení měření srážek~\cite{macek,rika,ott,rg15,davis,bgt}}
+\captionof{table}[Porovnání principů a~řešení měření srážek]{Porovnání principů a~řešení měření srážek (vlastní zpracování podle~\cite{macek,rika,ott,rg15,davis,bgt})}
 \label{tab:srazky}
 \scriptsize
 \renewcommand{\arraystretch}{1.2}
@@ -76,7 +72,7 @@ Hydreon RG-15 & 0,2\,mm & $\pm$10\,\% & open-collector, sériový (RS232) \\
 
 \vspace{0.3em}
 {\scriptsize
-Poznámky: přesnost je podle zdrojů uvedených v~titulku tabulky. U~Misolu je to 0,3\,mm do úhrnu 1\,000\,mm, u~Davisu $\pm$3\,\% nebo jedno překlopení, u~Riky $\pm$4\,\% při srážkách 2\,mm/min, u~BGT $\pm$2\,\% do 240\,mm/h a~u~OTT $\pm$0,1\,mm nebo $\pm$1\,\%. Zkratka UV-ABS označuje plast ABS odolný proti ultrafialovému záření.\par}
+Poznámky: U~Misolu je to 0,3\,mm do úhrnu 1\,000\,mm, u~Davisu $\pm$3\,\% nebo jedno překlopení, u~Riky $\pm$4\,\% při srážkách 2\,mm/min, u~BGT $\pm$2\,\% do 240\,mm/h a~u~OTT $\pm$0,1\,mm nebo $\pm$1\,\%. Zkratka UV-ABS označuje plast ABS odolný proti ultrafialovému záření.\par}
 \end{minipage}
 \end{center}
 
@@ -97,19 +93,15 @@ Poznámky: přesnost je podle zdrojů uvedených v~titulku tabulky. U~Misolu je 
 \includegraphics[width=\linewidth]{srazkomer_rg15}\\[0.5em]
 {\linespread{1.15}\footnotesize\textbf{Hydreon RG-15}\\optický srážkoměr}
 \end{minipage}
-\caption[Příklady srážkoměrů]{Příklady srážkoměrů. Převzato z~\cite{macek}, \cite{ott} a~\cite{rg15}}
+\caption[Příklady srážkoměrů]{Příklady srážkoměrů (převzato z~\cite{macek}, \cite{ott} a~\cite{rg15})}
 \label{fig:srazkomery}
 \end{figure}
 
 \chapter{Měření větru}
 
-\section{Požadavky}
+Vítr se popisuje rychlostí a~směrem. Rychlost se nejčastěji měří anemometrem a~směr větrnou směrovkou, některá čidla ale měří obojí najednou. Následující podkapitoly popisují miskový anemometr, větrnou směrovku, ultrazvukový a~vrtulkový anemometr a~na konci kapitoly porovnávám konkrétní řešení.
 
-Venkovní modul má měřit rychlost i~směr větru. Čidlo musí být určené pro venkovní použití, mít co nejjednodušší výstup, který zvládne přečíst mikrokontrolér bez dalších obvodů, a~hlavně musí mít dostupnou dokumentaci. Podle ní poznám, co přesně čidlo měří a~jak ho zapojit.
-
-\section{Principy měření}
-
-\subsection{Miskový anemometr}
+\section{Miskový anemometr}
 
 Nejběžnější je miskový anemometr. Vítr roztáčí tři nebo čtyři misky na svislé ose, na které je upevněný magnet. Ten při každé otáčce sepne jazýčkový kontakt (reed), případně ho zaznamená Hallova sonda. Mikrokontrolér počítá impulsy za určitý čas a~z~jejich počtu spočítá rychlost (obrázek~\ref{fig:anemometr}). Například u~anemometru Misol WH-SP-WS01 odpovídá jeden impuls za sekundu rychlosti 2,4\,km/h~\cite{macek}. Výstup je čistě digitální, takže stačí jeden vstup s~počítáním impulsů.
 
@@ -120,7 +112,7 @@ Nejběžnější je miskový anemometr. Vítr roztáčí tři nebo čtyři misky
 \label{fig:anemometr}
 \end{figure}
 
-\subsection{Větrná směrovka}
+\section{Větrná směrovka}
 
 Směrovka se otáčí podle směru větru a~nese magnet. Kolem osy je osm jazýčkových kontaktů, z~nichž každý je zapojený s~jiným odporem. Magnet může sepnout jeden kontakt nebo dva sousední najednou, takže vznikne až 16~poloh~\cite{sparkfun,macek}. Každá poloha dá na odporovém děliči jiné napětí. Mikrokontrolér toto napětí změří analogovým vstupem a~podle jeho hodnoty určí směr větru (obrázek~\ref{fig:smerovka}). Dražší čidla používají jiné způsoby snímání a~směr udávají v~rozsahu 0 až 360$^\circ$, například jako napětí, proud nebo digitální hodnotu~\cite{rikadir}.
 
@@ -131,17 +123,17 @@ Směrovka se otáčí podle směru větru a~nese magnet. Kolem osy je osm jazý�
 \label{fig:smerovka}
 \end{figure}
 
-\subsection{Ultrazvukový anemometr}
+\section{Ultrazvukový anemometr}
 
 Ultrazvukový anemometr nemá žádné pohyblivé části. Jeho měniče si po dvojicích posílají ultrazvukové pulzy a~měří, o~kolik se doba letu změní při šíření proti větru a~po větru. Z~rozdílu časů se spočítá rychlost i~směr větru najednou~\cite{calypso}. Výstup bývá digitální, takže je třeba řešit i~komunikaci s~čidlem.
 
-\subsection{Vrtulkový anemometr}
+\section{Vrtulkový anemometr}
 
 Vrtulkový anemometr má vrtuli na vodorovné ose, která se natáčí proti větru, takže jedním čidlem měří rychlost i~směr. Používá se hlavně u~profesionálních stanic a~na letištích, proto se mu dál nevěnuji.
 
 \section{Porovnání řešení}\label{sec:vitr-por}
 
-Tabulka~\ref{tab:vitr} shrnuje tři řešení, ke kterým jsem našel dokumentaci, a~dvě z~nich jsou na obrázku~\ref{fig:vitr}. U~Misolu se pohybují misky a~směrovka, zatímco ultrazvukový Calypso ULP nemá žádné pohyblivé části~\cite{calypso}. Údaje v~tabulce jsou převzaté ze zdrojů uvedených v~jejím titulku. Miskový anemometr s~kontaktním výstupem od Misolu má přesnost $\pm$1\,m/s do 10\,m/s, ultrazvukový Calypso ULP je přesnější ($\pm$0,1\,m/s při 10\,m/s), ale má jen digitální rozhraní, které musí mikrokontrolér obsloužit. Rika nabízí kromě impulsů i~napětí a~výstup 4 až 20\,mA, což je proudová smyčka, ve které proud odpovídá rozsahu měření. Rozhraní RS485 je sériová sběrnice pro delší vedení, Modbus je protokol, kterým se po ní čidlo čte, a~UART je základní sériové rozhraní mikrokontroléru.
+Tabulka~\ref{tab:vitr} shrnuje tři řešení, ke kterým jsem našel dokumentaci, a~dvě z~nich jsou na obrázku~\ref{fig:vitr}. U~Misolu se pohybují misky a~směrovka, zatímco ultrazvukový Calypso ULP nemá žádné pohyblivé části~\cite{calypso}. Miskový anemometr s~kontaktním výstupem od Misolu má přesnost $\pm$1\,m/s do 10\,m/s, ultrazvukový Calypso ULP je přesnější ($\pm$0,1\,m/s při 10\,m/s), ale má jen digitální rozhraní, které musí mikrokontrolér obsloužit. Rika nabízí kromě impulsů i~napětí a~výstup 4 až 20\,mA, což je proudová smyčka, ve které proud odpovídá rozsahu měření. Rozhraní RS485 je sériová sběrnice pro delší vedení, Modbus je protokol, kterým se po ní čidlo čte, a~UART je základní sériové rozhraní mikrokontroléru.
 
 \begin{figure}[htbp]
 \centering
@@ -160,13 +152,13 @@ Tabulka~\ref{tab:vitr} shrnuje tři řešení, ke kterým jsem našel dokumentac
 \includegraphics[width=\linewidth]{anemometr_calypso}\\[0.5em]
 {\linespread{1.15}\footnotesize\textbf{Calypso ULP}\\ultrazvukový anemometr}
 \end{minipage}
-\caption[Příklady čidel větru]{Příklady čidel větru. Převzato z~\cite{macek} a~\cite{calypso}}
+\caption[Příklady čidel větru]{Příklady čidel větru (převzato z~\cite{macek} a~\cite{calypso})}
 \label{fig:vitr}
 \end{figure}
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
-\captionof{table}[Porovnání konkrétních řešení měření větru]{Porovnání konkrétních řešení měření větru~\cite{macek,rikadir,calypso,fineoffset,rikawind}}
+\captionof{table}[Porovnání konkrétních řešení měření větru]{Porovnání konkrétních řešení měření větru (vlastní zpracování podle~\cite{macek,rikadir,calypso,fineoffset,rikawind})}
 \label{tab:vitr}
 \scriptsize
 \renewcommand{\arraystretch}{1.25}
@@ -194,9 +186,7 @@ Poznámky: rozsah a~přesnost u~Fine Offset jsou údaje výrobce pro jeho stanic
 
 \chapter{Kombinované senzory teploty, vlhkosti a~tlaku}
 
-\section{Požadavky}
-
-Meteostanice má měřit teplotu a~vlhkost vzduchu a~atmosférický tlak. Senzory by měl mikrokontrolér snadno zpracovat, nejlépe po digitální sběrnici. Venkovní čidlo navíc musí být chráněné před přímým sluncem a~deštěm, jinak by neměřilo teplotu vzduchu, ale své vlastní ohřátí.
+Teplota, vlhkost a~tlak vzduchu patří k~základním veličinám, které meteostanice měří. Venkovní čidlo musí být chráněné před přímým sluncem a~deštěm, jinak by neměřilo teplotu vzduchu, ale své vlastní ohřátí. Následující podkapitoly popisují, jak se jednotlivé veličiny měří, příklady kombinovaných senzorů a~radiační štít.
 
 \section{Jak se měří jednotlivé veličiny}
 
@@ -216,7 +206,7 @@ Tlak vzduchu se dnes měří malými křemíkovými senzory. Uvnitř je tenká m
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
-\captionof{table}[Principy měření jednotlivých veličin]{Principy měření jednotlivých veličin~\cite{ti,rotronic,bmp280}}
+\captionof{table}[Principy měření jednotlivých veličin]{Principy měření jednotlivých veličin (vlastní zpracování podle~\cite{ti,rotronic,bmp280})}
 \label{tab:principy}
 \small
 \renewcommand{\arraystretch}{1.25}
@@ -242,7 +232,7 @@ Existují tři hlavní varianty. Senzory teploty a~vlhkosti se hodí pro měřen
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
-\captionof{table}[Příklady kombinovaných senzorů]{Příklady kombinovaných senzorů~\cite{bmp280,sht4x,bme280,dht22}}
+\captionof{table}[Příklady kombinovaných senzorů]{Příklady kombinovaných senzorů (vlastní zpracování podle~\cite{bmp280,sht4x,bme280,dht22})}
 \label{tab:kombinovane}
 \small
 \renewcommand{\arraystretch}{1.25}
@@ -270,7 +260,7 @@ Teploměr na slunci ukazuje víc než skutečná teplota vzduchu, protože ho oh
 
 \begin{center}
 \noindent\begin{minipage}{\textwidth}
-\captionof{table}{Typy radiačních štítů}
+\captionof{table}{Typy radiačních štítů (vlastní zpracování)}
 \label{tab:stity}
 \small
 \renewcommand{\arraystretch}{1.25}
@@ -295,6 +285,6 @@ Davis 7714 je na obrázku~\ref{fig:stit}. Je složený z~několika bílých dese
 \includegraphics[width=\linewidth]{radiacni_stit}\\[0.5em]
 {\linespread{1.15}\footnotesize\textbf{Davis 7714}\\pasivní radiační štít}
 \end{minipage}
-\caption[Radiační štít Davis 7714]{Příklad radiačního štítu. Převzato z~\cite{davis7714}}
+\caption[Radiační štít Davis 7714]{Příklad radiačního štítu (převzato z~\cite{davis7714})}
 \label{fig:stit}
 \end{figure}

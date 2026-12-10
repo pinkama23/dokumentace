@@ -40,7 +40,7 @@ Oba díly budou vytištěné z~materiálu PLA, který se dobře tiskne a~uvnitř
 
 \section{Venkovní modul}
 
-Venkovní modul je sestavený na svislém stožáru (obrázek~\ref{fig:venkovni}). Uspořádání vychází z~toho, jak sadu čidel sestavuje prodejce. Na vrcholu stožáru je příčník, na jehož jednom konci je směrovka a~na druhém anemometr, aby jim proudění vzduchu nic nestínilo. Pod ním je na rameni ze sady srážkoměr. Na opačné straně stožáru a~o~kus níže je radiační štít se sondou teploty a~vlhkosti a~nad ním světelné čidlo. Nejníže je krabice s~elektronikou. Vlastní tištěné díly jsou jen dva: rozšíření nálevky srážkoměru a~držák radiačního štítu.
+Venkovní modul je sestavený na svislém stožáru (obrázek~\ref{fig:venkovni}). Uspořádání vychází z~toho, jak sadu čidel sestavuje prodejce. Na vrcholu stožáru je příčník, na jehož jednom konci je směrovka a~na druhém anemometr, aby jim proudění vzduchu nic nestínilo. Pod ním je na rameni ze sady srážkoměr. Na opačné straně stožáru a~o~kus níže je radiační štít se sondou teploty a~vlhkosti. Pod ním je krabice s~elektronikou, pod jejímž průhledným víkem je i~světelné čidlo. Vlastní tištěné díly jsou jen dva: rozšíření nálevky srážkoměru a~držák radiačního štítu.
 
 \begin{figure}[htbp]
 \centering
@@ -67,35 +67,24 @@ kde $a$ a~$b$ jsou vnitřní rozměry okraje. Při větší ploše se miska pře
 
 Rozšíření se skládá z~objímky, nálevky a~vysokých okrajů. Objímka se nasune na horní část srážkoměru a~zajištěná dvěma šrouby. Nálevka se od otvoru původní nálevky rozšiřuje do většího obdélníku. Nad ní jsou svislé okraje vysoké 45\,mm, které zachytí kapky odstřikující od dna nálevky, takže voda nevystříkne ven a~měření nezkreslí. Spodní otvor rozšíření je o~něco menší než nálevka srážkoměru, takže veškerá voda steče dovnitř. Spoj s~horní hranou srážkoměru utěsním silikonem. Srážkoměr se k~rameni ze sady přišroubuje za dva úchyty s~otvory o~průměru 5\,mm. Před nasazením rozšíření ho vyrovnám podle vodováhy, kterou má výrobce zabudovanou nahoře, protože překlápěcí miska měří správně jen ve vodorovné poloze.
 
-\subsection{Držák radiačního štítu se světelným čidlem}
+\subsection{Držák radiačního štítu}
 
 Radiační štít ze sady má rozměry 70\,$\times$\,145\,mm~\cite{sadacidel} a~dodává se bez držáku. Proto jsem navrhl tištěný držák (obrázek~\ref{fig:drzak}). Na stožár se připevní blokem s~drážkou ve tvaru V a~hadicovou sponou. Z~bloku vede rameno dlouhé 200\,mm, na jehož konci štít visí na závitové tyči. Díky délce ramene je štít dost daleko od stožáru, který se na slunci ohřívá. Uvnitř štítu je sonda BME280 o~rozměrech $\varnothing$16\,$\times$\,121\,mm~\cite{bmesonda}, která se do štítu vejde.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.6\textwidth,height=0.36\textheight,keepaspectratio]{model_drzak_stitu}
-\caption{Držák radiačního štítu se světelným čidlem}
+\caption{Držák radiačního štítu}
 \label{fig:drzak}
 \end{figure}
 
-Nad štítem je na držáku pouzdro pro světelné čidlo VEML7700~\cite{veml7700}. Čidlo je tak nejvýš na celé této části a~nic ho nestíní. Shora je zakryté průhledným krytem, který ho chrání před deštěm a~propouští světlo. Kryt netisknu, ale koupím ho hotový. Kabel od čidla vede drážkou na horní straně ramene ke stožáru a~dál ke krabici s~elektronikou.
-
 \subsection{Krabice s elektronikou}
 
-Elektronika venkovního modulu je v~koupené venkovní krabici s~krytím IP65 o~rozměrech 241\,$\times$\,180\,$\times$\,95\,mm~\cite{krabice}, takže splňuje požadavek zadání na krytí alespoň IP54. Krabici jsem vybral proto, že se dodává i~s~kovovým držákem a~hadicovou sponou pro montáž na stožár, takže pro ni nemusím nic tisknout (obrázek~\ref{fig:krabice}). Uvnitř je dost místa pro desku, měnič napětí i~svorky.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\textwidth,height=0.36\textheight,keepaspectratio]{model_krabice_stozar}
-\caption{Krabice s~elektronikou na stožáru}
-\label{fig:krabice}
-\end{figure}
-
-Všechny kabely vstupují do krabice zespodu přes kabelové vývodky. Voda stékající po kabelu tak odkape dřív, než se dostane k~vývodce, a~nemá šanci zatéct dovnitř. Krabice je na stožáru nejníže, takže kabely od čidel vedou směrem dolů. V~krabici je i~měnič napětí pro napájecí kabel, který vede z~vnitřku budovy od adaptéru. Celý venkovní modul je tak napájený bezpečným nízkým napětím.
+Elektronika venkovního modulu je v~koupené krabici S-BOX 316 P s~krytím IP65 a~průhledným víkem o~rozměrech 150\,$\times$\,110\,$\times$\,70\,mm~\cite{krabice}, takže splňuje požadavek zadání na krytí alespoň IP54. Uvnitř je deska plošných spojů s~měničem napětí a~pod víkem čidlo osvětlení VEML7700~\cite{veml7700}, které přes průhledné víko měří intenzitu osvětlení. Do krabice vede napájecí kabel z~vnitřku budovy od adaptéru, takže je celý venkovní modul napájený bezpečným nízkým napětím. Kabely povedou do krabice zespodu, aby voda stékající po kabelu odkapala dřív, než se dostane ke vstupu do krabice.
 
 \subsection{Ukotvení stožáru}
 
-Stožár stojí v~zemním hrotu, který se zatluče do země. Aby ho vítr nevyvracel, je navíc ukotvený třemi lanky podobně jako stan. Lanka jsou upevněná ke koupené kotevní objímce na stožáru, vedou od ní ve třech směrech po $120^\circ$ a~na zemi jsou připevněná ke kolíkům ve vzdálenosti asi 1,15\,m od stožáru. Na každém lanku je napínák, kterým se lanko dotáhne a~stožár se vyrovná do svislé polohy. Směry lanek jsem zvolil tak, aby nevedly přes krabici ani přes ramena s~čidly.
+Stožár stojí v~zemním hrotu, který se zatluče do země. Aby ho vítr nevyvracel, je navíc ukotvený třemi lanky podobně jako stan. Lanka jsou upevněná ke koupené kotevní objímce na stožáru, vedou od ní ve třech směrech po $120^\circ$ a~na zemi jsou připevněná ke kolíkům ve vzdálenosti asi 1,15\,m od stožáru. Na každém lanku je napínák, kterým se lanko dotáhne a~stožár se vyrovná do svislé polohy. Směry lanek jsem zvolil tak, aby nevedly přes ramena s~čidly.
 
 \subsection{Materiál a výroba venkovních dílů}
 

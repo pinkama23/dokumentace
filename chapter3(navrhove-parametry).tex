@@ -1,37 +1,32 @@
 \chapter{Návrhové parametry}
 \label{ch:param}
 
-Návrhové parametry určují, co bude meteostanice umět a~jaké požadavky musí splňovat. Vycházejí ze zadání práce a~z~rešerší, ve kterých jsem porovnal možná řešení, a~u~každého parametru uvádějí zvolené čidlo nebo řešení a~způsob ověření (tabulka~\ref{tab:parametry}). Mechanickou, elektronickou a~programovou část popisuji v~samostatných kapitolách.
+Cílem práce je navrhnout, sestavit, naprogramovat a~otestovat meteostanici se dvěma moduly. Venkovní modul bude měřit teplotu a~vlhkost vzduchu, rychlost a~směr větru, úhrn srážek a~intenzitu osvětlení a~hodnoty bezdrátově posílat do vnitřního modulu. Ten doplní vlastní měření teploty, vlhkosti a~tlaku a~zobrazí hodnoty na dotykovém displeji. Bude ukládat patnáctiminutové souhrny, takže bude k~dispozici historie nejméně za sedm dní, kterou spolu s~aktuálními hodnotami zobrazí i~webová stránka. Ze stejných měření zařízení vyhodnotí doporučení k~zavlažování.
 
-\section{Základní funkce}
+Chyba měření teploty smí být nejvýše 0,5\,$^\circ$C, vlhkosti 3~procentní body a~tlaku 2\,hPa. Srážkoměr bude mít rozlišení nejvýše 0,5\,mm a~chybu nejvýše větší z~hodnot 0,5\,mm a~10\,\% referenčního úhrnu, bude vodu zachytávat i~sám odvádět. Moduly spolu budou komunikovat na vzdálenost aspoň 20\,m. Elektronika venkovního modulu bude v~krytu s~krytím aspoň IP54 a~čidla teploty a~vlhkosti v~odvětraném radiačním štítu. Oba moduly budou napájené bezpečným nízkým napětím z~adaptéru uvnitř budovy. Mechanickou, elektronickou a~programovou část a~konstrukci popisuji v~samostatných kapitolách, v~této kapitole zdůvodňuji výběr čidel a~komunikace.
 
-Meteostanice měří počasí přímo v~místě instalace a~přehledně ho zobrazuje. Venkovní modul měří teplotu a~vlhkost vzduchu, rychlost a~směr větru, úhrn srážek a~intenzitu osvětlení a~hodnoty bezdrátově posílá do vnitřního modulu. Ten doplní vlastní měření teploty, vlhkosti a~tlaku a~zobrazí je na dotykovém displeji. Ukládá také patnáctiminutové souhrny, takže je k~dispozici historie nejméně za sedm dní, kterou spolu s~aktuálními hodnotami zobrazuje i~webová stránka. Ze stejných měření zařízení vyhodnotí doporučení k~zavlažování.
+\section{Volba srážkoměru}
 
-\section{Přehled parametrů}
+Pro měření srážek jsem zvolil kyvný srážkoměr MS-WH-SP-RG ze sady čidel~\cite{sadacidel}. Jeho výstupem je jen jazýčkový kontakt, takže stačí počítat jeho sepnutí a~voda se po překlopení misky sama vyprázdní (podkapitola~\ref{sec:srazky-por}). Jedno překlopení odpovídá podle prodejce 0,2794\,mm srážek~\cite{srazkomerrg}, takže srážkoměr splňuje požadované rozlišení 0,5\,mm.
 
-Požadavky ze zadání jsem převedl na konkrétní parametry a~ke každému jsem přiřadil zvolené řešení a~způsob ověření (tabulka~\ref{tab:parametry}). Většinu parametrů ověřím porovnáním s~referenčním přístrojem, úhrn srážek s~odměřeným objemem vody a~ostatní parametry přímou zkouškou.
+Váhový srážkoměr bych musel stavět sám, nebo použít profesionální přístroj, jako je OTT Pluvio$^2$ S~\cite{ott}. Optický Hydreon RG-15 nemá pohyblivé části, ale podle výrobce má přesnost jen $\pm$10\,\%~\cite{rg15}. Nálevku srážkoměru rozšířím tištěným dílem a~skutečnou hodnotu jednoho překlopení určím kalibrací, což popisuje kapitola~\ref{ch:mech}.
 
-\newcolumntype{Z}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash}X}
+\section{Volba čidel větru}
 
-\begin{table}[!t]
-\caption{Přehled návrhových parametrů}
-\label{tab:parametry}
-{\linespread{1.1}\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{|Z{0.62}|Z{0.78}|Z{1.5}|Z{1.1}|}
-\hline
-\textbf{Veličina / funkce} & \textbf{Požadavek ze zadání} & \textbf{Zvolené řešení} & \textbf{Jak ověřím} \\
-\hline
-Teplota, vlhkost a~tlak & Chyba teploty nejvýše 0,5\,$^\circ$C, vlhkosti 3~procentní body a~tlaku 2\,hPa & Senzor BME280 (podkapitola~\ref{sec:komb}): venku v~sondě~\cite{bmesonda}, uvnitř na modulu~\cite{bmemodul}, tlak měří jen vnitřní modul. Výrobce udává $\pm$0,5\,$^\circ$C (0~až 65\,$^\circ$C), $\pm$3\,\%\,RH (20~až 80\,\%\,RH) a~$\pm$1\,hPa~\cite{bme280}. & Porovnám s~referenčním teploměrem, vlhkoměrem a~barometrem, rozdíl nesmí překročit požadavek. \\
-\hline
-Intenzita osvětlení & Měřit intenzitu osvětlení & Senzor VEML7700 s~rozsahem 0~až 140\,000\,lx~\cite{veml7700}. & Porovnám s~luxmetrem a~určím korekci vlivu krytu. \\
-\hline
-Vítr & Měřit rychlost a~směr větru & Anemometr WH-SP-WS01 a~směrovka WH-SP-WD ze sady~\cite{sadacidel} (podkapitola~\ref{sec:vitr-por}). Jeden impuls anemometru za sekundu odpovídá 2,4\,km/h~\cite{macek}, směrovka má 16~poloh~\cite{sparkfun,macek}. & Porovnám s~ručním anemometrem a~kompasem. \\
-\hline
-Úhrn srážek & Rozlišení nejvýše 0,5\,mm, chyba nejvýše větší z~0,5\,mm a~10\,\% referenčního úhrnu, zachytávání a~odvod vody & Kyvný srážkoměr MS-WH-SP-RG ze sady~\cite{sadacidel} (podkapitola~\ref{sec:srazky-por}), jedno překlopení 0,2794\,mm~\cite{srazkomerrg}, nálevka rozšířená tištěným dílem (kapitola~\ref{ch:mech}). & Nalévám známé objemy vody a~porovnávám s~referenčním úhrnem, podle výsledku upravím kalibraci. \\
-\hline
-Komunikace mezi moduly & Dosah aspoň 20\,m & ESP-NOW, bezdrátový protokol firmy Espressif~\cite{espnow}. & Pošlu zprávy na vzdálenost 20\,m a~spočítám ztráty. \\
-\hline
-Historie a~zavlažování & Patnáctiminutové souhrny, historie nejméně 7~dní na displeji i~na webu, doporučení k~zavlažování & Vnitřní modul ukládá souhrny (za 7~dní jich je 672), zobrazuje je a~odesílá do online služby pro web. Doporučení vychází z~výparu odhadnutého z~teploty a~ze srážek za 7~dní. & Po 7~dnech zkontroluji úplnost dat, doporučení porovnám s~ručním výpočtem. \\
-\hline
-\end{tabularx}}
-\end{table}
+Pro měření větru jsem zvolil miskový anemometr WH-SP-WS01 a~větrnou směrovku WH-SP-WD ze stejné sady~\cite{sadacidel} (podkapitola~\ref{sec:vitr-por}). Anemometr spíná jazýčkový kontakt, takže mu stačí jeden digitální vstup, a~jeden impuls za sekundu odpovídá rychlosti 2,4\,km/h~\cite{macek}. Směrovka má 16~poloh a~každé z~nich odpovídá jiné napětí na odporovém děliči~\cite{sparkfun,macek}, takže jí stačí jeden analogový vstup.
+
+Ultrazvukový anemometr nemá pohyblivé části, ale má jen digitální rozhraní, které musí mikrokontrolér obsloužit~\cite{calypso}. Čidla ze sady mají jednoduchý výstup a~dodávají se i~s~držáky a~stožárem, takže jejich uchycení nemusím navrhovat.
+
+\section{Volba čidla teploty, vlhkosti a~tlaku}
+
+Pro měření teploty, vlhkosti a~tlaku jsem zvolil senzor BME280, který jako jediný z~porovnávaných senzorů měří všechny tři veličiny najednou (podkapitola~\ref{sec:komb}) a~s~mikrokontrolérem komunikuje po sběrnici I2C. Výrobce udává přesnost teploty $\pm$0,5\,$^\circ$C (v~rozsahu 0~až 65\,$^\circ$C), vlhkosti $\pm$3\,\%\,RH (v~rozsahu 20~až 80\,\%\,RH) a~tlaku $\pm$1\,hPa~\cite{bme280}, což odpovídá požadavkům.
+
+Venku bude BME280 v~sondě s~kabelem~\cite{bmesonda} uvnitř radiačního štítu ze sady~\cite{sadacidel}, uvnitř bude na samostatném modulu~\cite{bmemodul}. Tlak bude měřit jen vnitřní modul, protože se uvnitř a~venku prakticky neliší. Štít ze sady je pasivní, takže nepotřebuje napájení (podkapitola~\ref{sec:stit}).
+
+\section{Volba čidla osvětlení}
+
+Pro měření intenzity osvětlení jsem zvolil senzor VEML7700 s~rozsahem 0~až 140\,000\,lx~\cite{veml7700}, který s~mikrokontrolérem komunikuje po stejné sběrnici I2C jako BME280. Použiji ho dvakrát: ve venkovním modulu měří intenzitu osvětlení venku a~ve vnitřním modulu slouží k~řízení jasu displeje. Venkovní čidlo bude v~krabici s~elektronikou pod jejím průhledným víkem, takže nepotřebuje vlastní kryt.
+
+\section{Volba komunikace}
+
+Pro přenos dat mezi moduly jsem zvolil ESP-NOW, bezdrátový protokol firmy Espressif~\cite{espnow}. Využívá rádio přímo v~procesorech ESP32, takže moduly nepotřebují žádný další rádiový modul. Vnitřní modul se zároveň připojí k~internetu přes Wi-Fi, aby mohl posílat data pro webovou stránku. Dosah 20\,m ověřím při testování.

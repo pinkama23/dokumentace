@@ -5,7 +5,7 @@ Mechanická část popisuje, z~čeho se meteostanice skládá, a~zdůvodňuje zv
 
 \section{Venkovní modul}
 
-Venkovní modul tvoří stožár, na jehož vrcholu jsou čidla větru, pod nimi srážkoměr a~níže radiační štít s~čidly teploty, vlhkosti a~osvětlení. Pod štítem je na stožáru krabice s~elektronikou. Většinu mechanických částí tvoří sada čidel LaskaKit pro stanice WH1080 a~WH1090~\cite{sadacidel} s~anemometrem, směrovkou, stožárem, držáky, srážkoměrem a~štítem, takže uchycení čidel nemusím sám navrhovat. Vlastní tištěné jsou jen díly, které sada neobsahuje: rozšíření nálevky srážkoměru a~držák radiačního štítu.
+Venkovní modul tvoří stožár, na jehož vrcholu jsou čidla větru, pod nimi srážkoměr a~níže radiační štít s~čidlem teploty a~vlhkosti. Pod štítem je na stožáru krabice s~elektronikou, ve které je i~čidlo osvětlení. Většinu mechanických částí tvoří sada čidel LaskaKit pro stanice WH1080 a~WH1090~\cite{sadacidel} s~anemometrem, směrovkou, stožárem, držáky, srážkoměrem a~štítem, takže uchycení čidel nemusím sám navrhovat. Vlastní tištěné jsou jen díly, které sada neobsahuje: rozšíření nálevky srážkoměru a~držák radiačního štítu.
 
 \section{Srážkoměr a~rozšíření nálevky}
 
@@ -18,13 +18,13 @@ h_1 = h_0 \cdot \frac{A_0}{A_1},
 
 \noindent kde $h_0 = 0{,}2794$\,mm je výška srážek na jedno překlopení u~původní nálevky~\cite{srazkomerrg} a~$A_0$ a~$A_1$ jsou plochy původní a~rozšířené nálevky. Původní nálevka má plochu asi 50\,cm$^2$ a~rozšíření navrhuji s~plochou 100\,cm$^2$, takže podle rovnice vychází $h_1 \approx 0{,}14$\,mm. Plochu původní nálevky ještě přeměřím a~výsledek ověřím kalibrací s~odměřeným objemem vody.
 
-\section{Radiační štít a~čidla}
+\section{Radiační štít}
 
-Čidla teploty a~vlhkosti budou v~odvětraném radiačním štítu o~rozměrech 70~$\times$ 145\,mm ze sady~\cite{sadacidel}. Podle příručky MANCLIM chrání štít teploměr před přímým sluncem, srážkami a~teplem vyzařovaným zemí a~teploměr se umísťuje 1,25~až 2\,m nad zem~\cite{manclim}, proto štít umístím do výšky asi 2\,m. Uvnitř bude svisle sonda BME280 o~průměru 16\,mm a~délce 121\,mm s~kabelem 1\,m~\cite{bmesonda} a~nad štítem na držáku čidlo osvětlení VEML7700~\cite{veml7700}, které před deštěm ochrání průhledný kryt. Štít se prodává bez držáku, proto jsem navrhl vlastní držák s~ramenem 200\,mm, který štít drží dál od stožáru, protože se stožár na slunci ohřívá.
+Čidla teploty a~vlhkosti budou v~odvětraném radiačním štítu o~rozměrech 70~$\times$ 145\,mm ze sady~\cite{sadacidel}. Podle příručky MANCLIM chrání štít teploměr před přímým sluncem, srážkami a~teplem vyzařovaným zemí a~teploměr se umísťuje 1,25~až 2\,m nad zem~\cite{manclim}, proto štít umístím do výšky asi 2\,m. Uvnitř bude svisle sonda BME280 o~průměru 16\,mm a~délce 121\,mm s~kabelem 1\,m~\cite{bmesonda}. Štít se prodává bez držáku, proto jsem navrhl vlastní držák s~ramenem 200\,mm, který štít drží dál od stožáru, protože se stožár na slunci ohřívá.
 
 \section{Krabice s~elektronikou}
 
-Elektroniku ochrání venkovní plastová krabice o~rozměrech 241~$\times$ 180~$\times$ 95\,mm s~krytím IP65~\cite{krabice}, která s~rezervou splňuje požadavek IP54. Hotovou krabici jsem zvolil proto, že krytí u~ní zaručuje výrobce a~dodává se s~držákem na stožár. Rozměry krabice stačí na desku plošných spojů i~na kabely, které do ní vedou zespodu těsnicími vývodkami. Bude na stinné straně stožáru, aby se elektronika nepřehřívala, a~nejvýše 1\,m od štítu, aby kabel sondy dosáhl až do krabice.
+Elektroniku venkovního modulu ochrání plastová krabice S-BOX 316 P o~rozměrech 150~$\times$ 110~$\times$ 70\,mm s~krytím IP65 a~průhledným víkem~\cite{krabice}. Krytí IP65 s~rezervou splňuje požadavek IP54 a~deska plošných spojů o~rozměrech 66~$\times$ 69\,mm se do krabice vejde. Průhledné víko jsem zvolil proto, že pod ním může být i~čidlo osvětlení VEML7700~\cite{veml7700}. Čidlo tak nepotřebuje vlastní kryt a~nemusím kvůli němu vrtat další otvor do krabice ani upravovat držák štítu. Do krabice dám sáček silikagelu, který pohltí vlhkost. Krabice bude nejvýše 1\,m od štítu, aby kabel sondy dosáhl až do ní.
 
 \section{Vnitřní modul}
 
