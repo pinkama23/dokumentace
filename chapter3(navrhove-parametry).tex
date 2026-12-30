@@ -27,6 +27,10 @@ Venku bude BME280 v~sondě s~kabelem~\cite{bmesonda} uvnitř radiačního štít
 
 Pro měření intenzity osvětlení jsem zvolil senzor VEML7700 s~rozsahem 0~až 140\,000\,lx~\cite{veml7700}, který s~mikrokontrolérem komunikuje po stejné sběrnici I2C jako BME280. Použiji ho dvakrát: ve venkovním modulu měří intenzitu osvětlení venku a~ve vnitřním modulu slouží k~řízení jasu displeje. Venkovní čidlo bude v~krabici s~elektronikou pod jejím průhledným víkem, takže nepotřebuje vlastní kryt.
 
+\section{Volba řídicích jednotek}
+
+Venkovní modul řídí deska ESP32-C3-LPKit s~procesorem ESP32-C3~\cite{esp32c3lpkit}. Je malá, napájí se napětím 3,5~až 5,5\,V a~má konektor \textmu Šup pro čidla na sběrnici I2C, takže k~ní můžu připojit BME280 i~VEML7700 bez dalších obvodů~\cite{esp32c3lpkit}. Vnitřní modul je postavený na desce ESPD-3.5$''$ s~procesorem ESP32-S3, která má přímo na sobě dotykový displej 3,5$''$~\cite{espd}. Obě desky používají procesory ESP32, takže spolu můžou komunikovat přes ESP-NOW a~vnitřní modul se zároveň připojí k~Wi-Fi.
+
 \section{Volba komunikace}
 
 Pro přenos dat mezi moduly jsem zvolil ESP-NOW, bezdrátový protokol firmy Espressif~\cite{espnow}. Využívá rádio přímo v~procesorech ESP32, takže moduly nepotřebují žádný další rádiový modul. Vnitřní modul se zároveň připojí k~internetu přes Wi-Fi, aby mohl posílat data pro webovou stránku. Dosah 20\,m ověřím při testování.

@@ -22,14 +22,16 @@ h_1 = h_0 \cdot \frac{A_0}{A_1},
 
 Čidla teploty a~vlhkosti budou v~odvětraném radiačním štítu o~rozměrech 70~$\times$ 145\,mm ze sady~\cite{sadacidel}. Podle příručky MANCLIM chrání štít teploměr před přímým sluncem, srážkami a~teplem vyzařovaným zemí a~teploměr se umísťuje 1,25~až 2\,m nad zem~\cite{manclim}, proto štít umístím do výšky asi 2\,m. Uvnitř bude svisle sonda BME280 o~průměru 16\,mm a~délce 121\,mm s~kabelem 1\,m~\cite{bmesonda}. Štít se prodává bez držáku, proto jsem navrhl vlastní držák s~ramenem 200\,mm, který štít drží dál od stožáru, protože se stožár na slunci ohřívá.
 
-\section{Krabice s~elektronikou}
+\section{Krabice s~elektronikou}\label{sec:krabice}
 
-Elektroniku venkovního modulu ochrání plastová krabice S-BOX 316 P o~rozměrech 150~$\times$ 110~$\times$ 70\,mm s~krytím IP65 a~průhledným víkem~\cite{krabice}. Krytí IP65 s~rezervou splňuje požadavek IP54 a~deska plošných spojů o~rozměrech 66~$\times$ 69\,mm se do krabice vejde. Průhledné víko jsem zvolil proto, že pod ním může být i~čidlo osvětlení VEML7700~\cite{veml7700}. Čidlo tak nepotřebuje vlastní kryt a~nemusím kvůli němu vrtat další otvor do krabice ani upravovat držák štítu. Do krabice dám sáček silikagelu, který pohltí vlhkost. Krabice bude nejvýše 1\,m od štítu, aby kabel sondy dosáhl až do ní.
+Elektroniku venkovního modulu ochrání plastová krabice S-BOX 316 P o~rozměrech 150~$\times$ 110~$\times$ 70\,mm s~krytím IP65 a~průhledným víkem~\cite{krabice}. Krytí IP65 s~rezervou splňuje požadavek IP54 a~deska plošných spojů o~rozměrech 66~$\times$ 69\,mm se do krabice vejde. Průhledné víko jsem zvolil proto, že pod ním může být i~čidlo osvětlení VEML7700~\cite{veml7700}. Čidlo tak nepotřebuje vlastní kryt a~nemusím kvůli němu vrtat další otvor do krabice ani upravovat držák štítu. Do krabice dám sáček silikagelu, který pohltí vlhkost. Krabice bude nejvýše 1\,m od štítu, aby kabel sondy dosáhl až do ní. Ke stožáru ji přišroubuji přes její montážní otvory a~pod šrouby dám silikon, aby krytí zůstalo zachované.
+
+Čidla i~napájení se ke krabici připojují přes vodotěsné konektory M12 s~krytím IP67~\cite{m12}, které jsou ve spodní stěně krabice. Každé čidlo má vlastní konektor, takže ho můžu odpojit a~vyměnit, aniž bych krabici otevíral. Čidla větru, srážkoměr a~sonda BME280 mají konektory se čtyřmi piny a~napájení konektor s~pěti piny, aby se napájecí kabel nedal omylem zapojit do zásuvky čidla. Konektory se pájejí na kabel o~průměru 4~až 8\,mm~\cite{m12}, proto je napájecí kabel kulatý a~ploché kabely čidel zakulatím smršťovací bužírkou s~lepidlem.
 
 \section{Vnitřní modul}
 
-Vnitřní modul tvoří displej ESPD-3.5$''$~\cite{espd} v~krytu z~PLA. Vnější rozměry krytu 116~$\times$ 76~$\times$ 96\,mm vycházejí z~rozměrů desky displeje (asi 99~$\times$ 55~$\times$ 11\,mm) a~z~místa pro čidlo a~kabely. Čidlo BME280~\cite{bmemodul} je v~oddělené větrané komůrce, aby ho neohřívala elektronika.
+Vnitřní modul tvoří displej ESPD-3.5$''$~\cite{espd} v~krytu z~PLA. Vnější rozměry krytu 116~$\times$ 76~$\times$ 85\,mm vycházejí z~rozměrů desky displeje (asi 99~$\times$ 55~$\times$ 11\,mm) a~z~místa pro čidlo a~kabely. Čidlo BME280~\cite{bmemodul} je v~oddělené větrané komůrce, aby ho neohřívala elektronika. Dno krytu je přišroubované do zalisovacích matic, takže se dá kryt otevírat opakovaně.
 
 \section{Materiál}
 
-Venkovní díly vytisknu z~PETG, který je podle výrobce odolný proti vodě a~vlhkosti~\cite{prusapetg}, protože budou trvale venku. Vnitřní kryt vytisknu z~PLA, který se dobře tiskne a~uvnitř místnosti plně vyhovuje. Šrouby, matice, závitová tyč a~spony jsou nerezové, aby nekorodovaly.
+Venkovní díly vytisknu z~PETG, který je podle výrobce odolný proti vodě a~vlhkosti~\cite{prusapetg}, protože budou trvale venku. Vnitřní kryt vytisknu z~PLA, který se dobře tiskne a~uvnitř místnosti plně vyhovuje. Šrouby, matice a~spony jsou nerezové, aby nekorodovaly.
